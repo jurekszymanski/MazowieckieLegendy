@@ -9,6 +9,7 @@
   var KLUCZ_STANU = "slady-legend-stan-v1";
   var KLUCZ_RANKINGU = "slady-legend-ranking-v1";
   var KLUCZ_DZWIEKU = "slady-legend-dzwiek-v1";
+  var KLUCZ_MUZYKI = "slady-legend-muzyka-v1";
 
   function czytaj(klucz, domyslnie) {
     try {
@@ -35,7 +36,8 @@
       przystanki: {},       // id -> { krok, ukonczony, proby, fcm: {indeks: true/false} }
       odznaki: [],          // id zdobytych odznak (także sekretnych)
       sekrety: [],
-      litery: []            // zebrane litery, w kolejności przystanków
+      litery: [],           // zebrane litery, w kolejności zdobywania
+      przydzialLiter: null  // losowy przydział liter hasła do przystanków (nowy w każdej grze)
     };
   }
 
@@ -94,7 +96,11 @@
 
     /* ---------- Dźwięk (domyślnie wyłączony) ---------- */
     dzwiek: function () { return czytaj(KLUCZ_DZWIEKU, false) === true; },
-    ustawDzwiek: function (wl) { zapisz(KLUCZ_DZWIEKU, !!wl); }
+    ustawDzwiek: function (wl) { zapisz(KLUCZ_DZWIEKU, !!wl); },
+
+    /* ---------- Muzyka w tle (domyślnie włączona) ---------- */
+    muzyka: function () { return czytaj(KLUCZ_MUZYKI, true) !== false; },
+    ustawMuzyke: function (wl) { zapisz(KLUCZ_MUZYKI, !!wl); }
   };
 
   window.Stan = Stan;

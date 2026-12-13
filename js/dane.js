@@ -18,12 +18,15 @@ window.GRA = {
   ustawienia: {
     tytul: "Śladami mazowieckich legend",
     podtytul: "Interaktywna mapa tajemnic Mazowsza",
-    haslo: "MURY",
+    haslo: "MURY",                   // litery hasła są w każdej grze losowo rozdzielane między przystanki
     // Adres strony po publikacji na GitHub Pages (potrzebny do kodu QR na plakacie)
     adresStrony: "",               // [DO UZUPEŁNIENIA] np. "https://konto.github.io/slady-legend/"
     // Link do ankiety ewaluacyjnej (Google Forms)
     ankietaUrl: "",                // [DO UZUPEŁNIENIA]
     szkola: "[DO UZUPEŁNIENIA: nazwa szkoły]",
+    // Muzyka w tle: "" = muzyka generowana na żywo w przeglądarce (utwór własny, bez licencji).
+    // Można wpisać własny plik, np. "audio/muzyka.mp3" (tylko utwór własny lub na licencji CC0 / CC BY!).
+    muzykaPlik: "",
     // true = pokazuje żółte ramki „DO UZUPEŁNIENIA”; przed publikacją zmień na false
     trybRoboczy: true
   },
@@ -71,7 +74,6 @@ window.GRA = {
       mapa: "mazowsze",
       pozycja: { x: 517, y: 593 },
       etykieta: "prawo",      // położenie podpisu: "dol", "prawo", "lewo" lub "gora"
-      litera: "M",
       odznaka: { id: "bona", nazwa: "Strażnik skarbu Bony", ikona: "img/odznaki/bona.svg" },
 
       legenda: {
@@ -107,17 +109,25 @@ window.GRA = {
           wyjasnienie: "To fakt! Dzięki temu okolice Czerska i Grójca do dziś słyną z sadów." }
       ],
 
-      zagadka: {
-        pytanie: "Która z poniższych informacji o Zamku w Czersku jest prawdziwa?",
-        odpowiedzi: [
-          "Zamek zbudowano w XIX wieku jako pałac letni dla królów Polski.",
-          "Dawniej tuż u podnóża zamkowego wzgórza płynęła rzeka Wisła, zanim zmieniła swoje koryto.",
-          "Królowa Bona kazała zburzyć wszystkie zamkowe wieże."
-        ],
-        poprawna: 1,   // numer poprawnej odpowiedzi liczony od 0
-        podpowiedz: "Wróć do części „Prawda historyczna” i poszukaj informacji o rzece.",
-        nagroda: "Brawo! Ominąłeś strażników lochów. Twoja pierwsza litera do hasła finałowego to: M"
-      }
+      // Pula pytań – w każdej grze losowane jest JEDNO pytanie, a odpowiedzi są tasowane.
+      // „poprawna” to numer poprawnej odpowiedzi liczony od 0 (w kolejności zapisanej tutaj).
+      nagroda: "Brawo! Ominąłeś strażników lochów.",
+      zagadki: [
+        { pytanie: "Która z poniższych informacji o Zamku w Czersku jest prawdziwa?",
+          odpowiedzi: ["Zamek zbudowano w XIX wieku jako pałac letni dla królów Polski.",
+                       "Dawniej tuż u podnóża zamkowego wzgórza płynęła rzeka Wisła, zanim zmieniła swoje koryto.",
+                       "Królowa Bona kazała zburzyć wszystkie zamkowe wieże."],
+          poprawna: 1, podpowiedz: "Wróć do części „Prawda historyczna” i poszukaj informacji o rzece." },
+        { pytanie: "Który książę mazowiecki wzniósł murowany zamek w Czersku?",
+          odpowiedzi: ["Janusz I Starszy", "Bolesław Krzywousty", "Zygmunt III Waza"],
+          poprawna: 0, podpowiedz: "Ten sam książę zbudował też zamek w Liwie." },
+        { pytanie: "Ile wież zamku w Czersku zachowało się do dziś?",
+          odpowiedzi: ["Dwie", "Trzy", "Pięć"],
+          poprawna: 1, podpowiedz: "Legenda wspomina o „tajemnicy zamkowych wież” – policz je w części o faktach." },
+        { pytanie: "Z czego do dziś słyną okolice Czerska dzięki królowej Bonie?",
+          odpowiedzi: ["Z kopalni soli", "Z hut szkła", "Z sadów owocowych"],
+          poprawna: 2, podpowiedz: "Królowa Bona sprowadziła tu uprawę winorośli i…" }
+      ]
     },
 
     /* ============ 2. LIW ============ */
@@ -128,7 +138,6 @@ window.GRA = {
       mapa: "mazowsze",
       pozycja: { x: 662, y: 448 },
       etykieta: "gora",
-      litera: "U",
       odznaka: { id: "liw", nazwa: "Detektyw z Liwu", ikona: "img/odznaki/liw.svg" },
 
       legenda: {
@@ -161,17 +170,21 @@ window.GRA = {
           wyjasnienie: "To fakt (według przekazów muzeum)! Otto Warpechowski uratował ruiny sprytnym fortelem." }
       ],
 
-      zagadka: {
-        pytanie: "Kto w rzeczywistości ukradł pierścienie kasztelanowej Ludwiki, doprowadzając do jej tragicznej śmierci?",
-        odpowiedzi: [
-          "Zazdrosny dworzanin",
-          "Sroka, która ukryła je w gnieździe na dachu",
-          "Wędrowny kupiec z Litwy"
-        ],
-        poprawna: 1,
-        podpowiedz: "Przeczytaj jeszcze raz zakończenie legendy – co znaleziono podczas remontu dachu?",
-        nagroda: "Rozwikłałeś zagadkę Żółtej Damy! Twoja druga litera do hasła finałowego to: U"
-      }
+      nagroda: "Rozwikłałeś zagadkę Żółtej Damy!",
+      zagadki: [
+        { pytanie: "Kto w rzeczywistości ukradł pierścienie kasztelanowej Ludwiki, doprowadzając do jej tragicznej śmierci?",
+          odpowiedzi: ["Zazdrosny dworzanin", "Sroka, która ukryła je w gnieździe na dachu", "Wędrowny kupiec z Litwy"],
+          poprawna: 1, podpowiedz: "Przeczytaj jeszcze raz zakończenie legendy – co znaleziono podczas remontu dachu?" },
+        { pytanie: "Nad jaką rzeką, wśród bagien, zbudowano zamek w Liwie?",
+          odpowiedzi: ["Nad Pilicą", "Nad Liwcem", "Nad Narwią"],
+          poprawna: 1, podpowiedz: "Nazwa rzeki jest bardzo podobna do nazwy zamku." },
+        { pytanie: "Co mieści się dziś w zamku w Liwie?",
+          odpowiedzi: ["Muzeum Zbrojownia – muzeum broni", "Muzeum Fryderyka Chopina", "Szkoła rycerska"],
+          poprawna: 0, podpowiedz: "Zajrzyj do ostatniego akapitu „Prawdy historycznej”." },
+        { pytanie: "Jak archeolog Otto Warpechowski uratował zamek podczas II wojny światowej?",
+          odpowiedzi: ["Ukrył go pod siatką maskującą", "Przekonał Niemców, że to zamek krzyżacki", "Odkupił ruiny od okupantów"],
+          poprawna: 1, podpowiedz: "To był sprytny fortel – chodziło o rzekomych budowniczych zamku." }
+      ]
     },
 
     /* ============ 3. WARSZAWA – KRZYWE KOŁO ============ */
@@ -181,7 +194,6 @@ window.GRA = {
       podtytul: "Mroczne piwnice i zabójcze spojrzenie Bazyliszka",
       mapa: "warszawa",
       pozycja: { x: 580, y: 192 },
-      litera: "R",
       odznaka: { id: "bazyliszek", nazwa: "Pogromca Bazyliszka", ikona: "img/odznaki/bazyliszek.svg" },
 
       legenda: {
@@ -213,17 +225,23 @@ window.GRA = {
           wyjasnienie: "To fakt! Dwutlenek węgla jest cięższy od powietrza i zbiera się nisko – w piwnicach." }
       ],
 
-      zagadka: {
-        pytanie: "Skąd wzięła się nazwa warszawskiej ulicy Krzywe Koło, przy której według legendy mieszkał Bazyliszek?",
-        odpowiedzi: [
-          "Od krzywego koła wozu, które zgubił tam król Zygmunt III Waza.",
-          "Od łukowatego kształtu ulicy wytyczonej wzdłuż średniowiecznych murów obronnych miasta.",
-          "Od kształtu lustra, którym pokonano potwora."
-        ],
-        poprawna: 1,
-        podpowiedz: "Spójrz na plan Starego Miasta – jak biegnie ulica względem murów?",
-        nagroda: "Pokonałeś Bazyliszka sprytem! Twoja trzecia litera do hasła finałowego to: R"
-      }
+      nagroda: "Pokonałeś Bazyliszka sprytem!",
+      zagadki: [
+        { pytanie: "Skąd wzięła się nazwa warszawskiej ulicy Krzywe Koło, przy której według legendy mieszkał Bazyliszek?",
+          odpowiedzi: ["Od krzywego koła wozu, które zgubił tam król Zygmunt III Waza.",
+                       "Od łukowatego kształtu ulicy wytyczonej wzdłuż średniowiecznych murów obronnych miasta.",
+                       "Od kształtu lustra, którym pokonano potwora."],
+          poprawna: 1, podpowiedz: "Spójrz na plan Starego Miasta – jak biegnie ulica względem murów?" },
+        { pytanie: "Czym sprytny krawczyk pokonał Bazyliszka?",
+          odpowiedzi: ["Mieczem wykutym przez kowala", "Płaszczem z naszytymi lusterkami", "Pochodnią i ogniem"],
+          poprawna: 1, podpowiedz: "Potwór zginął od własnego spojrzenia…" },
+        { pytanie: "Co naprawdę mogło powodować omdlenia ludzi w głębokich piwnicach z winem?",
+          odpowiedzi: ["Dwutlenek węgla z fermentującego wina", "Jad węży mieszkających w piwnicach", "Duchy dawnych kupców"],
+          poprawna: 0, podpowiedz: "Ten gaz jest cięższy od powietrza i zbiera się nisko." },
+        { pytanie: "Z czego, według legendy, wykluł się Bazyliszek?",
+          odpowiedzi: ["Z jaja zniesionego przez koguta i wysiedzianego przez ropuchę", "Z kamienia z murów obronnych", "Z beczki starego wina"],
+          poprawna: 0, podpowiedz: "Wróć do pierwszego akapitu legendy." }
+      ]
     },
 
     /* ============ 4. WARSZAWA – ZAMEK OSTROGSKICH ============ */
@@ -234,7 +252,6 @@ window.GRA = {
       mapa: "warszawa",
       pozycja: { x: 650, y: 590 },
       etykieta: "lewo",
-      litera: "Y",
       odznaka: { id: "kaczka", nazwa: "Dobre serce Lutka", ikona: "img/odznaki/kaczka.svg" },
 
       legenda: {
@@ -266,17 +283,21 @@ window.GRA = {
           wyjasnienie: "To fakt! Podobnie jak większość zabytków Warszawy po Powstaniu Warszawskim." }
       ],
 
-      zagadka: {
-        pytanie: "Co obecnie mieści się w odbudowanym Zamku Ostrogskich przy ulicy Tamka w Warszawie?",
-        odpowiedzi: [
-          "Muzeum Fryderyka Chopina",
-          "Siedziba Sejmu Rzeczypospolitej Polskiej",
-          "Muzeum Zbrojownia"
-        ],
-        poprawna: 0,
-        podpowiedz: "Ten muzyk urodził się w Żelazowej Woli na Mazowszu…",
-        nagroda: "Zebrałeś wszystkie wskazówki! Twoja czwarta litera to: Y"
-      }
+      nagroda: "Złota Kaczka odsłoniła swój sekret!",
+      zagadki: [
+        { pytanie: "Co obecnie mieści się w odbudowanym Zamku Ostrogskich przy ulicy Tamka w Warszawie?",
+          odpowiedzi: ["Muzeum Fryderyka Chopina", "Siedziba Sejmu Rzeczypospolitej Polskiej", "Muzeum Zbrojownia"],
+          poprawna: 0, podpowiedz: "Ten muzyk urodził się w Żelazowej Woli na Mazowszu…" },
+        { pytanie: "Kto zaprojektował barokowy Pałac Gnińskich-Ostrogskich?",
+          odpowiedzi: ["Dominik Merlini", "Tylman z Gameren", "Jan Matejko"],
+          poprawna: 1, podpowiedz: "To architekt pochodzący z Niderlandów, działający w XVII-wiecznej Warszawie." },
+        { pytanie: "Co szewczyk Lutek zrobił z ostatnimi groszami od Złotej Kaczki?",
+          odpowiedzi: ["Kupił sobie nowe buty", "Wrzucił je do Wisły", "Oddał głodnemu żołnierzowi-żebrakowi"],
+          poprawna: 2, podpowiedz: "Lutek stracił skarb, ale ocalił dobre serce." },
+        { pytanie: "Na czym zbudowano pałac, którego podziemia dały początek legendzie o jeziorze?",
+          odpowiedzi: ["Na ceglanym bastionie z kazamatami", "Na wyspie na Wiśle", "Na dawnym cmentarzu"],
+          poprawna: 0, podpowiedz: "Podziemia miały chronić pałac przed osunięciem ze skarpy." }
+      ]
     }
   ],
 

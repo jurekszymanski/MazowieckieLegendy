@@ -41,7 +41,8 @@ Dopóki w `dane.js` jest ustawione `trybRoboczy: true`, wszystkie brakujące mie
 6. **Ankieta.** Zróbcie formularz Google Forms i wklejcie link do `dane.js` → `ankietaUrl`. Po lekcji przepiszcie wyniki do `js/ankieta.js` i ustawcie `przykladowe: false`.
 7. **Galeria.** Wrzućcie zdjęcia do `img/galeria/` i dodajcie je w `o-projekcie.html` (przykład jest w komentarzu nad galerią).
 8. **Szkoła.** Wpiszcie nazwę szkoły w `dane.js` → `szkola`.
-9. **Przed publikacją** zmieńcie `trybRoboczy: true` na `false`.
+9. **Muzyka (opcjonalnie).** Gra ma własną muzykę generowaną w przeglądarce (przycisk 🎵). Jeśli chcecie użyć nagrania, np. zagranej przez kogoś z klasy melodii, wrzućcie plik do `audio/` i wpiszcie go w `dane.js` → `muzykaPlik`. Wolno użyć tylko utworu własnego albo na licencji CC0 / CC BY i trzeba go dopisać na stronie „Źródła”.
+10. **Przed publikacją** zmieńcie `trybRoboczy: true` na `false`.
 
 ## Publikacja w internecie (GitHub Pages)
 
@@ -58,6 +59,7 @@ Konto na GitHubie zakłada **nauczyciel lub opiekun** (regulamin GitHub wymaga u
 
 - Grajcie w drużynach na tablicy interaktywnej. Każda drużyna wpisuje swoją nazwę, a wyniki trafiają do **Księgi Rekordów** (przycisk 📖).
 - Po każdej drużynie kliknijcie ↺ „Zacznij od nowa”. Księga Rekordów zostaje.
+- Każda nowa gra losuje pytania w zagadkach, kolejność odpowiedzi i rozmieszczenie liter hasła, więc kolejne drużyny nie mogą po prostu zapamiętać odpowiedzi poprzedników.
 - Uczniowie mogą też grać na telefonach przez kod QR z plakatu.
 - Zróbcie 2–3 zdjęcia z lekcji do galerii i poproście o wypełnienie ankiety (link jest na dyplomie po ukończeniu gry).
 

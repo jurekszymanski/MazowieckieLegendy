@@ -37,6 +37,61 @@
     for (var i = 0; i < P.length; i++) { if (!ukonczony(P[i])) { return P[i]; } }
     return null;
   }
+  /* ---------- LOSOWANIE (nowe w każdej grze, zapamiętywane w stanie) ---------- */
+  function tasuj(tab) {
+    var t = tab.slice();
+    for (var i = t.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), x = t[i];
+      t[i] = t[j]; t[j] = x;
+    }
+    return t;
+  }
+  // losowa kolejność indeksów 0..n-1; opcjonalnie inna niż naturalna
+  function permutacja(n, rozneOdNaturalnej) {
+    var baza = [], i;
+    for (i = 0; i < n; i++) { baza.push(i); }
+    var p = tasuj(baza);
+    for (var proba = 0; rozneOdNaturalnej && n > 1 && p.join() === baza.join() && proba < 20; proba++) { p = tasuj(baza); }
+    return p;
+  }
+  // Każda gra losuje, która litera hasła kryje się na którym przystanku –
+  // dzięki temu litery nie układają się same w gotowe słowo.
+  function przydzialLiter() {
+    var d = Stan.dane;
+    if (!d.przydzialLiter || Object.keys(d.przydzialLiter).length !== P.length) {
+      var lit = GRA.ustawienia.haslo.toUpperCase().split("");
+      var perm = permutacja(lit.length, true);
+      d.przydzialLiter = {};
+      P.forEach(function (p, i) { d.przydzialLiter[p.id] = lit[perm[i % perm.length]]; });
+      d.litery = P.filter(ukonczony).map(function (p) { return d.przydzialLiter[p.id]; });
+      Stan.zapisz();
+    }
+    return d.przydzialLiter;
+  }
+  function literaDla(p) { return przydzialLiter()[p.id]; }
+  // Z puli pytań przystanku losujemy jedno i tasujemy jego odpowiedzi.
+  function zagadkaDla(p, st) {
+    var pula = p.zagadki || [p.zagadka];
+    var zmiana = false;
+    if (typeof st.nrZagadki !== "number" || st.nrZagadki >= pula.length) {
+      st.nrZagadki = Math.floor(Math.random() * pula.length); st.kolejnoscOdp = null; st.bledne = []; zmiana = true;
+    }
+    var Z = pula[st.nrZagadki];
+    if (!st.kolejnoscOdp || st.kolejnoscOdp.length !== Z.odpowiedzi.length) {
+      st.kolejnoscOdp = permutacja(Z.odpowiedzi.length); zmiana = true;
+    }
+    if (!st.bledne) { st.bledne = []; }
+    if (zmiana) { Stan.zapisz(); }
+    return Z;
+  }
+  function kolejnoscFcm(p, st) {
+    if (!st.kolejnoscFcm || st.kolejnoscFcm.length !== p.faktCzyMit.length) {
+      st.kolejnoscFcm = permutacja(p.faktCzyMit.length);
+      Stan.zapisz();
+    }
+    return st.kolejnoscFcm;
+  }
+
   function formatCzasu(sek) {
     var m = Math.floor(sek / 60), s = sek % 60;
     return m + " min " + (s < 10 ? "0" : "") + s + " s";
@@ -107,6 +162,7 @@
   function zamknijOkno(id) {
     $("#" + id).removeClass("otwarte").attr("aria-hidden", "true");
     if (id === "okno-karta") {
+      zatrzymajNagrania();
       var anim = doAnimacji; doAnimacji = null;
       setTimeout(function () { odswiezMape(anim); }, anim ? 350 : 0);
     }
@@ -117,14 +173,15 @@
   /* ------------------------------------------------------------------
      PASEK GÓRNY: hasło, punkty, odznaki
      ------------------------------------------------------------------ */
-  function rysujPasek(nowaLitera) {
+  function rysujPasek(animujNowa) {
     var $h = $("#haslo").empty();
-    P.forEach(function (p) {
-      var ma = ukonczony(p);
+    var zebrane = Stan.dane.litery || [];
+    P.forEach(function (p, i) {
+      var l = zebrane[i], ma = !!l;
       var $l = $("<span class='litera'>").toggleClass("zdobyta", ma)
-        .attr("aria-label", ma ? "litera " + p.litera : "brak litery")
-        .append($("<span class='tyl'>").text("?"), $("<span class='przod'>").text(p.litera));
-      if (ma && nowaLitera === p.id) { $l.addClass("animuj"); }
+        .attr("aria-label", ma ? "litera " + l : "brak litery")
+        .append($("<span class='tyl'>").text("?"), $("<span class='przod'>").text(l || ""));
+      if (ma && animujNowa && i === zebrane.length - 1) { $l.addClass("animuj"); }
       $h.append($l);
     });
     $("#punkty").text(Stan.dane.punkty);
@@ -237,8 +294,8 @@
       var $p = $(".pinezka[data-id='" + p.id + "']");
       var stan = ukonczony(p) ? "ukonczony" : (odblokowany(p) ? "aktywny" : "zablokowany");
       $p.removeClass("ukonczony aktywny zablokowany").addClass(stan)
-        .attr("aria-label", p.nazwa + " – " + { ukonczony: "odwiedzony, litera " + p.litera, aktywny: "kliknij, aby odwiedzić", zablokowany: "zablokowany" }[stan]);
-      if (stan === "ukonczony") { $p.find(".numer").text(p.litera); }
+        .attr("aria-label", p.nazwa + " – " + { ukonczony: "odwiedzony, litera " + literaDla(p), aktywny: "kliknij, aby odwiedzić", zablokowany: "zablokowany" }[stan]);
+      if (stan === "ukonczony") { $p.find(".numer").text(literaDla(p)); }
     });
 
     // Warszawa: stan zbiorczy
@@ -321,6 +378,7 @@
       ));
     });
 
+    zatrzymajNagrania();
     var $tresc = $("#karta-tresc").empty().scrollTop(0);
     $("#okno-karta .okno-panel").toggleClass("noc", k === 0);
     [rysujLegende, rysujFakty, rysujFaktCzyMit, rysujZagadke][k]($tresc, p, st);
@@ -340,6 +398,11 @@
     }
   }
 
+  function zatrzymajNagrania() {
+    $("#karta-tresc audio").each(function () { this.pause(); });
+    if (window.Muzyka) { window.Muzyka.przycisz(false); }
+  }
+
   function rysujLegende($t, p) {
     var L = p.legenda;
     $t.append($("<h3 class='naglowek-kroku'>").text("Legenda – wersja z dreszczykiem"));
@@ -350,6 +413,9 @@
     if (L.audio) {
       var $a = $("<audio controls preload='none'>").attr("src", L.audio);
       $a.on("error", function () { $(this).closest(".odtwarzacz").remove(); });
+      // na czas nagrania muzyka w tle cichnie
+      $a.on("play", function () { if (window.Muzyka) { window.Muzyka.przycisz(true); } });
+      $a.on("pause ended", function () { if (window.Muzyka) { window.Muzyka.przycisz(false); } });
       $t.append($("<div class='odtwarzacz'>").append($("<span>").text("🎧 Posłuchaj legendy:"), $a));
     } else if (GRA.ustawienia.trybRoboczy) {
       $t.append($("<p class='do-uzupelnienia'>").text("Miejsce na nagranie audio legendy (wpisz ścieżkę w dane.js → legenda.audio)."));
@@ -373,7 +439,8 @@
     $t.append($("<h3 class='naglowek-kroku'>").text("Fakt czy legenda?"),
       $("<p class='instrukcja'>").text("Oceń każde zdanie. Za każdą trafną ocenę zdobywasz " + GRA.punktacja.faktCzyMit + " pkt."));
     var $lista = $("<ol class='fcm'>");
-    p.faktCzyMit.forEach(function (z, i) {
+    kolejnoscFcm(p, st).forEach(function (i) {
+      var z = p.faktCzyMit[i];
       var $li = $("<li>").append($("<p class='zdanie'>").text(z.tekst));
       var $wyn = $("<p class='wynik' aria-live='polite'>");
       var $btns = $("<div class='fcm-przyciski'>");
@@ -406,17 +473,20 @@
   }
 
   function rysujZagadke($t, p, st) {
-    var Z = p.zagadka;
+    var Z = zagadkaDla(p, st);
     $t.append($("<h3 class='naglowek-kroku'>").text("Zagadka strażnika"),
       $("<p class='pytanie'>").text(Z.pytanie));
     var $odp = $("<div class='odpowiedzi'>");
     var $kom = $("<div class='komunikat' aria-live='assertive'>");
     var litery = "ABCDEF";
-    Z.odpowiedzi.forEach(function (o, i) {
+    // odpowiedzi w wylosowanej kolejności; „i” to numer odpowiedzi w dane.js
+    st.kolejnoscOdp.forEach(function (i, poz) {
       var $b = $("<button type='button' class='odpowiedz'>")
-        .append($("<span class='lit'>").text(litery[i]), $("<span>").text(o));
+        .append($("<span class='lit'>").text(litery[poz]), $("<span>").text(Z.odpowiedzi[i]));
       if (st.ukonczony) {
         $b.prop("disabled", true).toggleClass("poprawna", i === Z.poprawna);
+      } else if (st.bledne.indexOf(i) !== -1) {
+        $b.prop("disabled", true).addClass("bledna");
       }
       $b.on("click", function () {
         if (st.ukonczony) { return; }
@@ -426,18 +496,20 @@
           st.ukonczony = true;
           st.punktyZagadki = pkt;
           st.krok = KROKI.length - 1;
-          Stan.dane.litery = P.filter(ukonczony).map(function (x) { return x.litera; });
+          Stan.dane.litery = (Stan.dane.litery || []).concat([literaDla(p)]);
+          st.nrLitery = Stan.dane.litery.length;
           Stan.dodajPunkty(pkt);
           var nowa = Stan.dodajOdznake(p.odznaka.id);
           dzwiek("litera");
           doAnimacji = p.id;
-          rysujPasek(p.id);
+          rysujPasek(true);
           if (nowa) {
             setTimeout(function () { toast("Nowa odznaka: " + p.odznaka.nazwa, p.odznaka.ikona); }, 600);
           }
           pokazKrok(KROKI.length - 1);
           $("#karta-tresc .komunikat").addClass("swiezy");
         } else {
+          st.bledne.push(i);
           Stan.zapisz();
           dzwiek("zle");
           $(this).addClass("bledna").prop("disabled", true);
@@ -445,14 +517,19 @@
             .append($("<p>").text("To nie ta odpowiedź. " + (Z.podpowiedz || "Spróbuj jeszcze raz!")));
           $odp.addClass("trzes");
           setTimeout(function () { $odp.removeClass("trzes"); }, 500);
+          $t.find(".instrukcja").text("Za poprawną odpowiedź teraz: " +
+            GRA.punktacja.zagadka[Math.min(st.proby + 1, GRA.punktacja.zagadka.length) - 1] + " pkt.");
         }
       });
       $odp.append($b);
     });
     $t.append($odp, $kom);
     if (st.ukonczony) {
-      $kom.addClass("dobry").append($("<p class='nagroda'>").text(Z.nagroda),
-        $("<div class='litera-nagroda'>").text(p.litera),
+      var lit = literaDla(p);
+      var nagroda = (p.nagroda || Z.nagroda || "Brawo!") + " Zdobywasz " + (st.nrLitery || "") +
+        (st.nrLitery ? ". " : "") + "literę hasła: " + lit;
+      $kom.addClass("dobry").append($("<p class='nagroda'>").text(nagroda),
+        $("<div class='litera-nagroda'>").text(lit),
         st.punktyZagadki ? $("<p class='zdobyte'>").text("Zdobyte punkty za zagadkę: +" + st.punktyZagadki) : null);
     } else {
       var pkt = GRA.punktacja.zagadka[Math.min(st.proby + 1, GRA.punktacja.zagadka.length) - 1];
@@ -512,14 +589,10 @@
      FINAŁ I DYPLOM
      ------------------------------------------------------------------ */
   function otworzFinal() {
-    var litery = P.map(function (p) { return p.litera; });
-    // tasujemy kafelki, żeby gracz sam ułożył hasło
-    var tasowane = litery.slice();
-    for (var i = tasowane.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1)), t = tasowane[i];
-      tasowane[i] = tasowane[j]; tasowane[j] = t;
-    }
-    if (tasowane.join("") === litery.join("")) { tasowane.reverse(); }
+    // kafelki: zebrane litery w losowej kolejności – nigdy od razu w gotowym słowie
+    var litery = P.map(literaDla), haslo = GRA.ustawienia.haslo.toUpperCase();
+    var tasowane = tasuj(litery);
+    for (var proba = 0; tasowane.join("") === haslo && proba < 20; proba++) { tasowane = tasuj(litery); }
     $("#final-kafelki").empty().append(tasowane.map(function (l) { return $("<span class='kafelek'>").text(l)[0]; }));
     $("#final-pytanie").text(GRA.final.pytanie);
     $("#final-komunikat").text("").removeClass("zly");
@@ -622,15 +695,29 @@
     Stan.dane.start = Date.now();
     Stan.zapisz();
     zamknijOkno("okno-start");
+    startMuzyki();
     $("#nazwa-gracza").text(imie);
     toast("Powodzenia, " + imie + "! Ruszaj do Czerska.");
     odswiezMape();
   }
 
+  /* ------------------------------------------------------------------
+     MUZYKA W TLE (js/muzyka.js)
+     ------------------------------------------------------------------ */
+  function ustawPrzyciskMuzyki() {
+    var wl = Stan.muzyka();
+    $("#btn-muzyka").attr("aria-pressed", wl ? "true" : "false")
+      .attr("title", wl ? "Wyłącz muzykę" : "Włącz muzykę")
+      .toggleClass("wylaczony", !wl);
+  }
+  function startMuzyki() {
+    if (window.Muzyka && Stan.muzyka()) { window.Muzyka.start(); }
+  }
+
   function ustawPrzyciskDzwieku() {
     var wl = Stan.dzwiek();
     $("#btn-dzwiek").attr("aria-pressed", wl ? "true" : "false")
-      .attr("title", wl ? "Wyłącz dźwięk" : "Włącz dźwięk")
+      .attr("title", wl ? "Wyłącz efekty dźwiękowe" : "Włącz efekty dźwiękowe")
       .find(".ikona").text(wl ? "🔊" : "🔈");
   }
 
@@ -640,6 +727,10 @@
     budujMape();
     odswiezMape();
     ustawPrzyciskDzwieku();
+    ustawPrzyciskMuzyki();
+    if (window.Muzyka) { window.Muzyka.ustaw({ plik: GRA.ustawienia.muzykaPlik || "" }); }
+    // przeglądarki pozwalają włączyć dźwięk dopiero po pierwszym kliknięciu
+    $(document).one("pointerdown keydown", function () { if (Stan.dane.gracz) { startMuzyki(); } });
     $(".warstwa-warszawa button").attr("tabindex", "-1");
 
     // zdarzenia mapy
@@ -693,6 +784,12 @@
     // pasek narzędzi
     $("#btn-odznaki").on("click", pokazOdznaki);
     $("#btn-ranking").on("click", function () { pokazRanking(Stan.dane.idRankingu); });
+    $("#btn-muzyka").on("click", function () {
+      var wl = !Stan.muzyka();
+      Stan.ustawMuzyke(wl);
+      ustawPrzyciskMuzyki();
+      if (window.Muzyka) { if (wl) { window.Muzyka.start(); } else { window.Muzyka.stop(); } }
+    });
     $("#btn-dzwiek").on("click", function () { Stan.ustawDzwiek(!Stan.dzwiek()); ustawPrzyciskDzwieku(); dzwiek("klik"); });
     $("#btn-reset, #dyplom-od-nowa").on("click", function () {
       if (window.confirm("Rozpocząć grę od nowa? Postęp zostanie skasowany (Księga Rekordów zostaje).")) {

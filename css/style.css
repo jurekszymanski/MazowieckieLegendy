@@ -256,6 +256,9 @@ span.do-uzupelnienia { padding: 0 .3em; outline-offset: 1px; }
 .narzedzia { display: flex; gap: .4rem; }
 .pasek-gry .btn { background: var(--noc-2); color: #f6ebcf; border-color: var(--zloto); box-shadow: 0 2px 0 var(--zloto); font-size: 1rem; padding: .4em .9em; }
 .pasek-gry .btn-ikona { padding: 0; }
+.pasek-gry .btn-ikona { position: relative; }
+.pasek-gry .btn-ikona.wylaczony { opacity: .6; }
+.pasek-gry .btn-ikona.wylaczony::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 2.5px; background: var(--zloto-jasne); transform: rotate(-45deg); border-radius: 2px; }
 
 .gra-glowna { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 1rem 1rem 2rem; gap: .8rem; }
 .postep { display: flex; align-items: center; gap: .8rem; font-family: var(--font-naglowki); font-size: 1.05rem; width: min(100%, 560px); }
