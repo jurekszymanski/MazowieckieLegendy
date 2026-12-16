@@ -92,9 +92,10 @@ window.GRA = {
           "Dawniej w pobliżu zamkowego wzgórza płynęła Wisła. Z czasem rzeka zmieniła swój bieg, a jej dawne koryto pozostało w postaci jeziora. W XVI wieku zamkiem zajmowała się królowa Bona, która przyczyniła się do jego rozbudowy. W okolicy rozwijały się też uprawy owoców i winorośli. Nie oznacza to jednak, że to właśnie Bona zapoczątkowała je w Czersku.",
           "Zamek został poważnie zniszczony podczas potopu szwedzkiego w 1656 roku. Do dziś można zobaczyć jego ruiny, mury obronne i trzy wieże: bramną oraz dwie okrągłe."
         ],
-        // [DO UZUPEŁNIENIA] zdjęcie zamku z Wikimedia Commons, np.:
-        // zdjecie: { plik: "img/przystanki/czersk.jpg", opis: "Ruiny zamku w Czersku", autor: "Jan Kowalski", licencja: "CC BY-SA 4.0", zrodloUrl: "https://commons.wikimedia.org/wiki/File:..." }
-        zdjecie: null
+        zdjecie: { plik: "img/przystanki/czersk.jpg",
+                   opis: "Ruiny zamku w Czersku: czworoboczna wieża bramna z herbami, ceglany most i okrągłe wieże na wzgórzu",
+                   autor: "Fot. Dogorydnem, via Wikimedia Commons", licencja: "CC BY-SA 4.0",
+                   zrodloUrl: "https://commons.wikimedia.org/wiki/File:Zamek_Ksi%C4%85%C5%BC%C4%85t_Mazowieckich_w_Czersku_(widok_o_%C5%9Bwicie).jpg" }
       },
 
       // Stwierdzenia do mini-gry „Fakt czy legenda?” – DO WERYFIKACJI z nauczycielem historii
@@ -156,7 +157,10 @@ window.GRA = {
           "Zamek ucierpiał podczas wojen szwedzkich. W XIX wieku część budowli rozebrano, ponieważ chciano wykorzystać cegły do innych celów. W czasie II wojny światowej Otto Warpechowski zaangażował się w ratowanie ruin. Według znanej opowieści przekonał niemieckie władze, że jest to zamek krzyżacki, dzięki czemu uniknął rozbiórki. Dziś mieści się tu Muzeum Zbrojownia.",
           "Historia Ludwiki i pierścieni jest legendą, a nie potwierdzonym wydarzeniem historycznym."
         ],
-        zdjecie: null   // [DO UZUPEŁNIENIA] zdjęcie z Wikimedia Commons (jak w Czersku)
+        zdjecie: { plik: "img/przystanki/liw.jpg",
+                   opis: "Zamek w Liwie: ceglana wieża bramna z czerwonym dachem i biały dwór, w którym mieści się Muzeum Zbrojownia",
+                   autor: "Fot. Bladyniec, via Wikimedia Commons", licencja: "CC BY-SA 3.0",
+                   zrodloUrl: "https://commons.wikimedia.org/wiki/File:Zamek_w_Liwie_11.JPG" }
       },
 
       faktCzyMit: [
@@ -212,7 +216,10 @@ window.GRA = {
           "Czasem można spotkać się z wyjaśnieniem, że legenda o Bazyliszku powstała przez niebezpieczne gazy zbierające się w piwnicach. Nie ma jednak pewności, że właśnie tak było. Lepiej traktować to jako jedną z możliwych hipotez, a nie udowodniony fakt.",
           "Legenda o Bazyliszku jest jedną z najbardziej znanych warszawskich opowieści. Przypomina, jak dawniej ludzie próbowali wyjaśniać tajemnicze i niewytłumaczalne wydarzenia."
         ],
-        zdjecie: null   // [DO UZUPEŁNIENIA]
+        zdjecie: { plik: "img/przystanki/krzywe-kolo.jpg",
+                   opis: "Ulica Krzywe Koło na warszawskim Starym Mieście: wąska, brukowana uliczka między kolorowymi kamienicami",
+                   autor: "Fot. Darwinek, via Wikimedia Commons", licencja: "CC BY-SA 3.0",
+                   zrodloUrl: "https://commons.wikimedia.org/wiki/File:Warszawa_8946.jpg" }
       },
 
       faktCzyMit: [
@@ -270,7 +277,10 @@ window.GRA = {
           "Pałac stoi na warszawskiej skarpie. Pod budynkiem znajdują się masywne, sklepione pomieszczenia i konstrukcje związane z dawnym bastionem. Nie ma jednak dowodów na to, że pod pałacem naprawdę znajdowało się jezioro – należy ono do legendy o Złotej Kaczce.",
           "Budynek został poważnie zniszczony w 1944 roku, a po wojnie odbudowano go. Obecnie mieści się w nim Muzeum Fryderyka Chopina. Można więc powiedzieć, że miejsce, które kojarzy się z legendą o ukrytym skarbie, dziś jest związane z muzyką jednego z najbardziej znanych polskich kompozytorów."
         ],
-        zdjecie: null   // [DO UZUPEŁNIENIA]
+        zdjecie: { plik: "img/przystanki/ostrogskich.jpg",
+                   opis: "Zamek Ostrogskich przy ulicy Tamka: barokowy pałac na ceglanym bastionie, dziś Muzeum Fryderyka Chopina",
+                   autor: "Fot. Polaco77, via Wikimedia Commons", licencja: "domena publiczna",
+                   zrodloUrl: "https://commons.wikimedia.org/wiki/File:Zamek_Ostrogskich.jpg" }
       },
 
       faktCzyMit: [
