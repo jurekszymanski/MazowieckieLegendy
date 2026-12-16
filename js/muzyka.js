@@ -218,7 +218,7 @@
       setTimeout(function () { if (!gra && ctx) { ctx.suspend(); } }, 1400);
     },
 
-    // ściszenie na czas nagrania legendy
+    // chwilowe ściszenie muzyki (np. gdyby gra odtwarzała inny dźwięk)
     przycisz: function (tak) {
       przyciszona = !!tak;
       if (plikAudio) { plikAudio.volume = tak ? 0.08 : 0.4; return; }

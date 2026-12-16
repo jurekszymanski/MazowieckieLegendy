@@ -162,7 +162,6 @@
   function zamknijOkno(id) {
     $("#" + id).removeClass("otwarte").attr("aria-hidden", "true");
     if (id === "okno-karta") {
-      zatrzymajNagrania();
       var anim = doAnimacji; doAnimacji = null;
       setTimeout(function () { odswiezMape(anim); }, anim ? 350 : 0);
     }
@@ -378,7 +377,6 @@
       ));
     });
 
-    zatrzymajNagrania();
     var $tresc = $("#karta-tresc").empty().scrollTop(0);
     $("#okno-karta .okno-panel").toggleClass("noc", k === 0);
     [rysujLegende, rysujFakty, rysujFaktCzyMit, rysujZagadke][k]($tresc, p, st);
@@ -398,11 +396,6 @@
     }
   }
 
-  function zatrzymajNagrania() {
-    $("#karta-tresc audio").each(function () { this.pause(); });
-    if (window.Muzyka) { window.Muzyka.przycisz(false); }
-  }
-
   function rysujLegende($t, p) {
     var L = p.legenda;
     $t.append($("<h3 class='naglowek-kroku'>").text("Legenda – wersja z dreszczykiem"));
@@ -416,16 +409,6 @@
         if (el.naturalHeight > el.naturalWidth * 1.05) { $ilu.addClass("pionowa"); }
       };
       if ($img[0].complete && $img[0].naturalWidth) { sprawdzPion(); } else { $img.one("load", sprawdzPion); }
-    }
-    if (L.audio) {
-      var $a = $("<audio controls preload='none'>").attr("src", L.audio);
-      $a.on("error", function () { $(this).closest(".odtwarzacz").remove(); });
-      // na czas nagrania muzyka w tle cichnie
-      $a.on("play", function () { if (window.Muzyka) { window.Muzyka.przycisz(true); } });
-      $a.on("pause ended", function () { if (window.Muzyka) { window.Muzyka.przycisz(false); } });
-      $t.append($("<div class='odtwarzacz'>").append($("<span>").text("🎧 Posłuchaj legendy:"), $a));
-    } else if (GRA.ustawienia.trybRoboczy) {
-      $t.append($("<p class='do-uzupelnienia'>").text("Miejsce na nagranie audio legendy (wpisz ścieżkę w dane.js → legenda.audio)."));
     }
     $t.append($ilu, $("<div class='tekst-legendy'>").append(akapity(L.tekst)), $("<div class='czysc'>"));
   }

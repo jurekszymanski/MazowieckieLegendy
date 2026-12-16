@@ -1,6 +1,6 @@
 # Śladami mazowieckich legend – instrukcja dla zespołu
 
-Ta strona to gotowy szkielet gry. Działa od razu, ale **musicie ją uzupełnić własną pracą**: nagraniami, rysunkami, zdjęciami, danymi zespołu i wynikami ankiety. Za to właśnie Komisja przyznaje punkty.
+Ta strona to gotowy szkielet gry. Działa od razu, ale **musicie ją uzupełnić własną pracą**: rysunkami, zdjęciami, danymi zespołu i wynikami ankiety. Za to właśnie Komisja przyznaje punkty.
 
 ## Jak uruchomić stronę na komputerze
 
@@ -15,7 +15,6 @@ Po każdej zmianie w plikach odświeżcie stronę klawiszem **F5**.
 | `js/dane.js` | **Wszystkie teksty gry**: legendy, fakty, pytania, „Fakt czy legenda?”, ustawienia | Uczeń 1 i Uczeń 2 |
 | `js/ankieta.js` | Wyniki ankiety (liczby osób) | Uczeń 3 |
 | `o-projekcie.html` | Opis projektu dla Komisji: zespół, daty, wnioski | Uczeń 3 |
-| `audio/` | Nagrania legend (mp3) | Uczeń 2 |
 | `img/ilustracje/` | Ilustracje legend (wasze rysunki) | Uczeń 2 |
 | `img/przystanki/` | Zdjęcia zamków (Wikimedia Commons lub własne) | Uczeń 1 i Uczeń 2 |
 | `css/`, `js/gra.js`, `js/stan.js`, `js/wspolne.js` | Wygląd i logika gry – **nie trzeba ich zmieniać** | – |
@@ -27,20 +26,19 @@ Plik `dane.js` otwórzcie w Notatniku albo lepiej w darmowym edytorze (np. Visua
 Dopóki w `dane.js` jest ustawione `trybRoboczy: true`, wszystkie brakujące miejsca na stronie są zaznaczone **żółtymi ramkami**.
 
 1. **Sprawdzenie tekstów.** Przeczytajcie z nauczycielem historii legendy, fakty i stwierdzenia „Fakt czy legenda?” w `dane.js` i poprawcie, co trzeba.
-2. **Nagrania audio.** Nagrajcie każdą legendę telefonem (własny głos, cichy pokój, ok. 1–2 min). Zapiszcie plik jako mp3 w folderze `audio/`, np. `audio/czersk.mp3`. W `dane.js` wpiszcie ścieżkę: `audio: "audio/czersk.mp3"`.
-3. **Ilustracje.** Narysujcie Białą Damę z perłami, Żółtą Damę, Bazyliszka i Złotą Kaczkę. Zeskanujcie albo sfotografujcie rysunki i zapiszcie je w `img/ilustracje/` (np. `bazyliszek.jpg`). W `dane.js` zmieńcie `plik:` oraz `autor: "rys. Ania, kl. 6b"` i `licencja: "utwór własny zespołu"`.
-4. **Zdjęcia zamków.** Pobierzcie je tylko z [Wikimedia Commons](https://commons.wikimedia.org) albo zróbcie własne. Przy każdym zdjęciu wpiszcie w `dane.js`:
+2. **Ilustracje.** Narysujcie Białą Damę z perłami, Żółtą Damę, Bazyliszka i Złotą Kaczkę. Zeskanujcie albo sfotografujcie rysunki i zapiszcie je w `img/ilustracje/` (np. `bazyliszek.jpg`). W `dane.js` zmieńcie `plik:` oraz `autor: "rys. Ania, kl. 6b"` i `licencja: "utwór własny zespołu"`.
+3. **Zdjęcia zamków.** Pobierzcie je tylko z [Wikimedia Commons](https://commons.wikimedia.org) albo zróbcie własne. Przy każdym zdjęciu wpiszcie w `dane.js`:
    ```js
    zdjecie: { plik: "img/przystanki/czersk.jpg", opis: "Ruiny zamku w Czersku",
               autor: "Imię Nazwisko z Commons", licencja: "CC BY-SA 4.0",
               zrodloUrl: "https://commons.wikimedia.org/wiki/File:..." }
    ```
    Podpis pod zdjęciem i strona „Źródła” uzupełnią się same.
-5. **Zespół i daty.** Uzupełnijcie `o-projekcie.html`. Podajcie tylko imiona i klasy, i tylko za zgodą rodziców (Zał. 3).
-6. **Ankieta.** Zróbcie formularz Google Forms i wklejcie link do `dane.js` → `ankietaUrl`. Po lekcji przepiszcie wyniki do `js/ankieta.js` i ustawcie `przykladowe: false`.
-7. **Szkoła.** Wpiszcie nazwę szkoły w `dane.js` → `szkola`.
-8. **Muzyka (opcjonalnie).** Gra ma własną muzykę generowaną w przeglądarce (przycisk 🎵). Jeśli chcecie użyć nagrania, np. zagranej przez kogoś z klasy melodii, wrzućcie plik do `audio/` i wpiszcie go w `dane.js` → `muzykaPlik`. Wolno użyć tylko utworu własnego albo na licencji CC0 / CC BY i trzeba go dopisać na stronie „Źródła”.
-9. **Przed publikacją** zmieńcie `trybRoboczy: true` na `false`.
+4. **Zespół i daty.** Uzupełnijcie `o-projekcie.html`. Podajcie tylko imiona i klasy, i tylko za zgodą rodziców (Zał. 3).
+5. **Ankieta.** Zróbcie formularz Google Forms i wklejcie link do `dane.js` → `ankietaUrl`. Po lekcji przepiszcie wyniki do `js/ankieta.js` i ustawcie `przykladowe: false`.
+6. **Szkoła.** Wpiszcie nazwę szkoły w `dane.js` → `szkola`.
+7. **Muzyka (opcjonalnie).** Gra ma własną muzykę generowaną w przeglądarce (przycisk 🎵). Jeśli chcecie użyć nagrania, np. zagranej przez kogoś z klasy melodii, wrzućcie plik do folderu `audio/` (trzeba go utworzyć) i wpiszcie go w `dane.js` → `muzykaPlik`. Wolno użyć tylko utworu własnego albo na licencji CC0 / CC BY i trzeba go dopisać na stronie „Źródła”.
+8. **Przed publikacją** zmieńcie `trybRoboczy: true` na `false`.
 
 ## Publikacja w internecie (GitHub Pages)
 

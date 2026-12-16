@@ -7,8 +7,6 @@
      cudzysłów, używamy polskich „…”.
    • Każde zdjęcie MUSI mieć wypełnione: autor, licencja, zrodloUrl
      (np. z Wikimedia Commons) – podpis i strona „Źródła” utworzą się same.
-   • Pliki audio wrzucamy do folderu audio/ i wpisujemy ścieżkę,
-     np. audio: "audio/czersk.mp3". Pusty tekst "" = brak odtwarzacza.
    • Po każdej zmianie odśwież stronę w przeglądarce (F5).
    ===================================================================== */
 
@@ -81,7 +79,6 @@ window.GRA = {
           "Z zamkiem w Czersku wiąże się opowieść o królowej Bonie i zagubionych perłach. Podobno w 1556 roku, kiedy królowa wyjeżdżała z Polski do Włoch, pękł sznur, na którym były nawleczone jej perły. Klejnoty rozsypały się po zamkowej posadzce. Służba chciała je pozbierać, ale królowa nie pozwoliła na to.",
           "Od tamtej pory, jak głosi legenda, w czasie pełni księżyca po zamku pojawia się Biała Dama. Ma zbierać rozsypane perły, ale za każdym razem klejnoty wymykają jej się z rąk i znów spadają na ziemię. Podobno można ją spotkać nocą, gdy na zamkowych murach robi się cicho."
         ],
-        audio: "",   // [DO UZUPEŁNIENIA] np. "audio/czersk.mp3" – nagranie uczniów
         ilustracja: { plik: "img/ilustracje/czersk.jpg", opis: "Rysunek kredkami: zamek w Czersku z dwiema wieżami i bramą na zielonym, kwiecistym wzgórzu w słońcu",
                       autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
@@ -145,7 +142,6 @@ window.GRA = {
           "Podobno jej mąż podarował jej trzy cenne pierścienie. Kiedy klejnoty zaginęły, oskarżył żonę o to, że oddała je innemu mężczyźnie. Ludwika przysięgała, że jest niewinna, ale mąż jej nie uwierzył. Kobieta została skazana na śmierć.",
           "Dopiero po jej śmierci pierścienie miały się odnaleźć w gnieździe sroki. Mąż zrozumiał wtedy, że niesłusznie oskarżył żonę. Legenda mówi, że z rozpaczy rzucił się z zamkowej wieży. Od tej pory duch Ludwiki ma czasem pojawiać się na zamku i pokazywać dłonie, jakby chciała udowodnić, że nie miała nic wspólnego ze zniknięciem pierścieni."
         ],
-        audio: "",   // [DO UZUPEŁNIENIA] np. "audio/liw.mp3"
         ilustracja: { plik: "img/ilustracje/liw.svg", opis: "Gotycka wieża zamku w Liwie nocą, zjawa w żółtej sukni i sroka na dachu",
                       autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
@@ -204,7 +200,6 @@ window.GRA = {
           "Wielu śmiałków próbowało pokonać potwora, ale nikt nie wracał z piwnicy. W końcu udało się to człowiekowi, który wykorzystał lustro. Zszedł do podziemi i pokazał Bazyliszkowi jego własne odbicie. Potwór zobaczył samego siebie i zginął od własnego spojrzenia.",
           "W różnych wersjach legendy pojawiają się różni bohaterowie. W jednej z najbardziej znanych opowieści jest to człowiek wypuszczony z lochu ratuszowego, który odważył się zejść do piwnicy z lustrem."
         ],
-        audio: "",   // [DO UZUPEŁNIENIA] np. "audio/bazyliszek.mp3"
         ilustracja: { plik: "img/ilustracje/bazyliszek.jpg", opis: "Rysunek kredkami: Bazyliszek z głową koguta, zielonym łuskowatym ciałem, skrzydłem nietoperza i długim ogonem",
                       autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
@@ -266,7 +261,6 @@ window.GRA = {
           "Złota Kaczka obiecała mu wielki skarb. Dała mu sto dukatów, ale postawiła jeden warunek: musiał wydać wszystkie pieniądze w ciągu jednego dnia i nie mógł nikomu nic podarować. Lutek kupował ubrania, jedzenie i różne rzeczy, żeby spełnić polecenie.",
           "Pod koniec dnia spotkał jednak biednego, starszego człowieka i oddał mu część pieniędzy. W ten sposób złamał zakaz Złotej Kaczki. Skarb przepadł, a wszystkie kupione rzeczy zniknęły. Lutek nie zdobył bogactwa, ale zrozumiał, że ważniejsze od złota jest dobre serce. Postanowił uczciwie pracować i sam zapracować na lepsze życie."
         ],
-        audio: "",   // [DO UZUPEŁNIENIA] np. "audio/zlota-kaczka.mp3"
         ilustracja: { plik: "img/ilustracje/kaczka.jpg", opis: "Rysunek kredkami: Złota Kaczka w koronie nad wodą, obok pałki wodne",
                       autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
