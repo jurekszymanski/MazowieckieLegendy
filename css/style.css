@@ -555,3 +555,9 @@ figcaption { font-size: .85rem; color: var(--atrament-jasny); margin-top: .3rem;
   .dyplom { -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: 260mm; display: flex; flex-direction: column; justify-content: center; }
   .plakat { margin: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: 275mm; }
 }
+
+/* Źródła – układ według przystanków */
+.zrodla-przystanek { margin: 1.6rem 0 .4rem; }
+.zrodla-grupa { margin: .6rem 0 .2rem; }
+.zrodla-lista { margin: 0 0 .6rem; padding-left: 1.6rem; }
+.zrodla-lista li { margin-bottom: .35rem; }

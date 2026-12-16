@@ -307,41 +307,67 @@ window.GRA = {
   },
 
   /* ---------- ŹRÓDŁA (bibliografia) – pojawiają się na stronie „Źródła” ----------
-     Każda pozycja: { tekst: "opis", url: "adres strony" } (url można pominąć). */
+     Układ: przystanek → grupa (legenda / historia) → pozycje { tytul, url, opis }.
+     Numeracja pozycji w obrębie przystanku tworzy się sama. */
   dostepDoZrodel: "16.12.2026",
   bibliografia: [
-    { tekst: "„Mazowsze wczoraj, dziś i jutro” – publikacja konkursowa Konkursu wiedzy o Mazowszu." },
-    // Czersk
-    { tekst: "Zamek w Czersku: „Co straszy w mazowieckich zamkach?”, Mazowsze. Serce Polski – opowieść o królowej Bonie, zgubionych perłach i Białej Damie.",
-      url: "https://bip.mazovia.pl/pl/pismo-samorzadu-wojewodztwa-mazowieckiego/mazowsze-serce-polski-nr-2-70-2024/co-straszy-w-mazowieckich-zamkach.html" },
-    { tekst: "Zamek w Czersku: Historia zamku – oficjalna strona zamku (królowa Bona, rozbudowa zamku, wieże).",
-      url: "https://zamekczersk.pl/historia_1556" },
-    { tekst: "Zamek w Czersku: „Czersk – stolica zapomnianego księstwa”, Zintegrowana Platforma Edukacyjna (początki grodu i zamku, Janusz I Starszy, dawne koryto Wisły).",
-      url: "https://zpe.gov.pl/a/ludzie-i-miejsca---z-dziejow-miejscowosci-i-regionu-w-sredniowieczu-czersk---stolica-zapomnianego-ksiestwa/DsXOH4Q0z" },
-    // Liw
-    { tekst: "Zamek w Liwie: Muzeum Zbrojownia na Zamku w Liwie – wirtualny spacer, legendy zamkowe (Ludwika z Szujskich Kuczyńska, trzy pierścienie, sroczne gniazdo).",
-      url: "https://liw.wkraj.pl/html5/index.php?id=81867" },
-    { tekst: "Zamek w Liwie: O muzeum – oficjalna strona Muzeum Zbrojowni (budowa zamku, sztuczna wyspa, Janusz I Starszy, królowa Bona).",
-      url: "https://liw-zamek.pl/o-muzeum/" },
-    { tekst: "Zamek w Liwie: Muzeum Zbrojownia na Zamku w Liwie – Starostwo Powiatowe w Węgrowie (zniszczenia zamku, Otto Warpechowski).",
-      url: "https://starostwo.powiatwegrowski.pl/turystyka/katalog/zabytki/muzeum-zbrojownia-na-zamku-w-liwie.558/" },
-    // Krzywe Koło
-    { tekst: "Bazyliszek: Legenda o Bazyliszku – Muzeum Warszawy (PDF).",
-      url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Bazyliszek-legenda.pdf" },
-    { tekst: "Bazyliszek: „75 lat Archiwum Państwowego w Warszawie w sercu Starówki” – Archiwum Państwowe w Warszawie.",
-      url: "https://warszawa.ap.gov.pl/75-lat-archiwum-panstwowego-w-warszawie-w-sercu-starowki/" },
-    { tekst: "Krzywe Koło: historia ulicy – „Życie Śródmieścia” 2019, nr 11 (Cyfrowe Mazowsze, PDF).",
-      url: "https://cyfrowemazowsze.pl/Content/74467/PDF/00080360_-_Zycie-Srodmiescia-bezpl-2019-nr-11-24-listopad.pdf" },
-    { tekst: "Krzywe Koło: Ulice Twojego Miasta – pochodzenie nazwy i kształtu ulicy.",
-      url: "https://ulicetwojegomiasta.pl/przewodnik/krzywe-kolo" },
-    // Zamek Ostrogskich
-    { tekst: "Złota Kaczka: Legenda o Złotej Kaczce – Muzeum Warszawy (PDF).",
-      url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Zlota-Kaczka-legenda.pdf" },
-    { tekst: "Złota Kaczka: Legendy warszawskie – Muzeum Warszawy.",
-      url: "https://muzeumwarszawy.pl/edukacja-online/legendy/" },
-    { tekst: "Zamek Ostrogskich: Pałac Ostrogskich – MultiMuzeum (pałac Gnińskich, Tylman z Gameren, odbudowa).",
-      url: "https://www.multimuzeum.com/obiekt/206" },
-    { tekst: "Zamek Ostrogskich: Tamka 41 – Warszawa1939 (architektura i zniszczenia wojenne).",
-      url: "https://www.warszawa1939.pl/obiekt/tamka-41" }
+    { przystanek: "1. Przystanek – Zamek w Czersku", grupy: [
+      { nazwa: "Legenda o Białej Damie i perłach:", pozycje: [
+        { tytul: "Co straszy w mazowieckich zamkach? – Mazowsze. Serce Polski",
+          url: "https://bip.mazovia.pl/pl/pismo-samorzadu-wojewodztwa-mazowieckiego/mazowsze-serce-polski-nr-2-70-2024/co-straszy-w-mazowieckich-zamkach.html",
+          opis: "opowieść o królowej Bonie, zgubionych perłach i Białej Damie." } ] },
+      { nazwa: "Historia zamku:", pozycje: [
+        { tytul: "Historia zamku w Czersku – oficjalna strona zamku",
+          url: "https://zamekczersk.pl/historia_1556",
+          opis: "informacje o królowej Bonie, rozbudowie zamku i jego wieżach." },
+        { tytul: "Czersk – stolica zapomnianego księstwa – Zintegrowana Platforma Edukacyjna",
+          url: "https://zpe.gov.pl/a/ludzie-i-miejsca---z-dziejow-miejscowosci-i-regionu-w-sredniowieczu-czersk---stolica-zapomnianego-ksiestwa/DsXOH4Q0z",
+          opis: "początki grodu i zamku, Janusz I Starszy oraz dawne koryto Wisły." } ] }
+    ] },
+    { przystanek: "2. Przystanek – Zamek w Liwie", grupy: [
+      { nazwa: "Legenda o Żółtej Damie:", pozycje: [
+        { tytul: "Muzeum Zbrojownia na Zamku w Liwie – wirtualny spacer, legendy zamkowe",
+          url: "https://liw.wkraj.pl/html5/index.php?id=81867",
+          opis: "historia Ludwiki z Szujskich-Kuczyńskiej, trzech pierścieni i sroczego gniazda. Prezentacja panoramiczna." } ] },
+      { nazwa: "Historia zamku:", pozycje: [
+        { tytul: "Historia Zamku w Liwie – oficjalna strona Muzeum Zbrojowni",
+          url: "https://liw-zamek.pl/o-muzeum/",
+          opis: "budowa zamku, sztuczna wyspa, Janusz I Starszy i rozbudowa za czasów królowej Bony." },
+        { tytul: "Muzeum Zbrojownia na Zamku w Liwie – Starostwo Powiatowe w Węgrowie",
+          url: "https://starostwo.powiatwegrowski.pl/turystyka/katalog/zabytki/muzeum-zbrojownia-na-zamku-w-liwie.558/",
+          opis: "zniszczenia zamku i historia jego uratowania przez Otto Warpechowskiego." } ] }
+    ] },
+    { przystanek: "3. Przystanek – Warszawa, ulica Krzywe Koło", grupy: [
+      { nazwa: "Legenda o Bazyliszku:", pozycje: [
+        { tytul: "Legenda o Bazyliszku – Muzeum Warszawy",
+          url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Bazyliszek-legenda.pdf",
+          opis: "wersja legendy o potworze mieszkającym w piwnicy przy Krzywym Kole i pokonaniu go za pomocą lustra." },
+        { tytul: "75 lat Archiwum Państwowego w Warszawie w sercu Starówki – Archiwum Państwowe w Warszawie",
+          url: "https://warszawa.ap.gov.pl/75-lat-archiwum-panstwowego-w-warszawie-w-sercu-starowki/",
+          opis: "informacje o warszawskiej legendzie Bazyliszka i jej pochodzeniu." } ] },
+      { nazwa: "Historia ulicy:", pozycje: [
+        { tytul: "Krzywe Koło – historia ulicy, Życie Śródmieścia",
+          url: "https://cyfrowemazowsze.pl/Content/74467/PDF/00080360_-_Zycie-Srodmiescia-bezpl-2019-nr-11-24-listopad.pdf",
+          opis: "informacje o początkach ulicy i jej układzie." },
+        { tytul: "Krzywe Koło – Ulice Twojego Miasta",
+          url: "https://ulicetwojegomiasta.pl/przewodnik/krzywe-kolo",
+          opis: "wyjaśnienie pochodzenia nazwy i charakterystycznego kształtu ulicy." } ] }
+    ] },
+    { przystanek: "4. Przystanek – Warszawa, Zamek Ostrogskich", grupy: [
+      { nazwa: "Legenda o Złotej Kaczce:", pozycje: [
+        { tytul: "Legenda o Złotej Kaczce – Muzeum Warszawy",
+          url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Zlota-Kaczka-legenda.pdf",
+          opis: "opowieść o Lutku, stu dukatach, zaklętej księżniczce i próbie, której został poddany." },
+        { tytul: "Legendy warszawskie – Muzeum Warszawy",
+          url: "https://muzeumwarszawy.pl/edukacja-online/legendy/",
+          opis: "zbiór warszawskich legend, w tym opowieść o Złotej Kaczce." } ] },
+      { nazwa: "Historia pałacu:", pozycje: [
+        { tytul: "Pałac Ostrogskich – Muzeum Fryderyka Chopina / Muzeum",
+          url: "https://www.multimuzeum.com/obiekt/206",
+          opis: "historia pałacu Gnińskich, projekt Tylmana z Gameren i powojenna odbudowa." },
+        { tytul: "Pałac Ostrogskich – Warszawa1939",
+          url: "https://www.warszawa1939.pl/obiekt/tamka-41",
+          opis: "informacje o budynku, jego architekturze i zniszczeniach wojennych." } ] }
+    ] }
   ]
 };

@@ -59,14 +59,19 @@
       $t.append($tr);
     });
     var $b = $("#bibliografia");
-    (GRA.bibliografia || []).forEach(function (poz) {
-      if (typeof poz === "string") { poz = { tekst: poz }; }
-      var $li = $("<li>").text(poz.tekst);
-      if (poz.url) {
-        $li.append(" ", $("<a>", { href: poz.url, target: "_blank", rel: "noopener", text: "(link)" }));
-      }
-      if (poz.tekst.indexOf("[DO UZUPEŁNIENIA") !== -1) { $li.addClass("do-uzupelnienia"); }
-      $b.append($li);
+    (GRA.bibliografia || []).forEach(function (p) {
+      var nr = 0;
+      $b.append($("<h3 class='zrodla-przystanek'>").text(p.przystanek));
+      (p.grupy || []).forEach(function (g) {
+        var $ol = $("<ol class='zrodla-lista'>").attr("start", nr + 1);
+        (g.pozycje || []).forEach(function (poz) {
+          nr += 1;
+          var $tyt = poz.url ? $("<a>", { href: poz.url, target: "_blank", rel: "noopener", text: poz.tytul })
+                             : $("<span>").text(poz.tytul);
+          $ol.append($("<li>").append($tyt, poz.opis ? " – " + poz.opis : ""));
+        });
+        $b.append($("<p class='zrodla-grupa'>").append($("<strong>").text(g.nazwa)), $ol);
+      });
     });
     if (GRA.dostepDoZrodel && $b.length) {
       $b.after($("<p>").text("Dostęp do źródeł internetowych: " + GRA.dostepDoZrodel + "."));
