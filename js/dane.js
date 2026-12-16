@@ -82,8 +82,8 @@ window.GRA = {
           "Od tamtej pory, jak głosi legenda, w czasie pełni księżyca po zamku pojawia się Biała Dama. Ma zbierać rozsypane perły, ale za każdym razem klejnoty wymykają jej się z rąk i znów spadają na ziemię. Podobno można ją spotkać nocą, gdy na zamkowych murach robi się cicho."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/czersk.mp3" – nagranie uczniów
-        ilustracja: { plik: "img/ilustracje/czersk.svg", opis: "Nocny widok zamku w Czersku z trzema wieżami i zjawa Białej Damy nad rozsypanymi perłami",
-                      autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
+        ilustracja: { plik: "img/ilustracje/czersk.jpg", opis: "Rysunek kredkami: zamek w Czersku z dwiema wieżami i bramą na zielonym, kwiecistym wzgórzu w słońcu",
+                      autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
 
       fakty: {
@@ -201,8 +201,8 @@ window.GRA = {
           "W różnych wersjach legendy pojawiają się różni bohaterowie. W jednej z najbardziej znanych opowieści jest to człowiek wypuszczony z lochu ratuszowego, który odważył się zejść do piwnicy z lustrem."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/bazyliszek.mp3"
-        ilustracja: { plik: "img/ilustracje/bazyliszek.svg", opis: "Ciemna piwnica z beczkami, sylwetka Bazyliszka o świecących oczach i lustro",
-                      autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
+        ilustracja: { plik: "img/ilustracje/bazyliszek.jpg", opis: "Rysunek kredkami: Bazyliszek z głową koguta, zielonym łuskowatym ciałem, skrzydłem nietoperza i długim ogonem",
+                      autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
 
       fakty: {
@@ -260,8 +260,8 @@ window.GRA = {
           "Pod koniec dnia spotkał jednak biednego, starszego człowieka i oddał mu część pieniędzy. W ten sposób złamał zakaz Złotej Kaczki. Skarb przepadł, a wszystkie kupione rzeczy zniknęły. Lutek nie zdobył bogactwa, ale zrozumiał, że ważniejsze od złota jest dobre serce. Postanowił uczciwie pracować i sam zapracować na lepsze życie."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/zlota-kaczka.mp3"
-        ilustracja: { plik: "img/ilustracje/kaczka.svg", opis: "Złota Kaczka w koronie na czarnym podziemnym jeziorze pod ceglanymi sklepieniami",
-                      autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
+        ilustracja: { plik: "img/ilustracje/kaczka.jpg", opis: "Rysunek kredkami: Złota Kaczka w koronie nad wodą, obok pałki wodne",
+                      autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
 
       fakty: {

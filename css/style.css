@@ -373,13 +373,20 @@ body.okno-otwarte { overflow: hidden; }
 .okno-panel.noc figcaption { color: #bfb08c; }
 .okno-panel.noc .naglowek-kroku { color: var(--swieca); }
 .tekst-legendy { font-size: 1.18rem; }
-.tekst-legendy p:first-child::first-letter { font-family: var(--font-naglowki); float: left; font-size: 3.4em; line-height: .85; padding: .05em .1em 0 0; color: var(--swieca); }
+.tekst-legendy p:first-of-type::first-letter { font-family: var(--font-naglowki); float: left; font-size: 3.4em; line-height: .85; padding: .05em .1em 0 0; color: var(--swieca); }
 .okno-panel.noc .tekst-legendy { animation: swieca 5s ease-in-out infinite alternate; }
 
 .naglowek-kroku { font-size: 1.2rem; color: var(--cegla); }
 .ilustracja, .zdjecie { margin: 0 0 1rem; }
 .ilustracja img, .zdjecie img { display: block; width: 100%; border-radius: 10px; border: 2px solid currentColor; }
 figcaption { font-size: .85rem; color: var(--atrament-jasny); margin-top: .3rem; font-style: italic; }
+/* ilustracja w pionie: obok tekstu legendy, a na wąskim ekranie wyśrodkowana nad nim */
+.ilustracja.pionowa { float: right; width: min(42%, 280px); margin: .3rem 0 .8rem 1.2rem; }
+.czysc { clear: both; }
+@media (max-width: 560px) {
+  .ilustracja.pionowa { float: none; width: auto; margin: 0 0 1rem; text-align: center; }
+  .ilustracja.pionowa img { width: auto; max-width: 100%; max-height: 62vh; margin: 0 auto; }
+}
 .odtwarzacz { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; background: rgba(255, 255, 255, .07); border: 1px solid rgba(240, 199, 94, .4); padding: .5rem .8rem; border-radius: 10px; }
 .odtwarzacz audio { flex: 1; min-width: 220px; }
 .instrukcja { font-style: italic; color: var(--atrament-jasny); }

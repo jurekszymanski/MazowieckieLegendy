@@ -406,9 +406,16 @@
   function rysujLegende($t, p) {
     var L = p.legenda;
     $t.append($("<h3 class='naglowek-kroku'>").text("Legenda – wersja z dreszczykiem"));
+    var $ilu = null;
     if (L.ilustracja) {
-      $t.append($("<figure class='ilustracja'>").append(
-        $("<img>", { src: L.ilustracja.plik, alt: L.ilustracja.opis, loading: "lazy" }), podpis(L.ilustracja)));
+      var $img = $("<img>", { src: L.ilustracja.plik, alt: L.ilustracja.opis });
+      $ilu = $("<figure class='ilustracja'>").append($img, podpis(L.ilustracja));
+      // rysunek w pionie (np. skan kartki A4) – stoi obok tekstu zamiast nad nim
+      var sprawdzPion = function () {
+        var el = $img[0];
+        if (el.naturalHeight > el.naturalWidth * 1.05) { $ilu.addClass("pionowa"); }
+      };
+      if ($img[0].complete && $img[0].naturalWidth) { sprawdzPion(); } else { $img.one("load", sprawdzPion); }
     }
     if (L.audio) {
       var $a = $("<audio controls preload='none'>").attr("src", L.audio);
@@ -420,7 +427,7 @@
     } else if (GRA.ustawienia.trybRoboczy) {
       $t.append($("<p class='do-uzupelnienia'>").text("Miejsce na nagranie audio legendy (wpisz ścieżkę w dane.js → legenda.audio)."));
     }
-    $t.append($("<div class='tekst-legendy'>").append(akapity(L.tekst)));
+    $t.append($ilu, $("<div class='tekst-legendy'>").append(akapity(L.tekst)), $("<div class='czysc'>"));
   }
 
   function rysujFakty($t, p) {
