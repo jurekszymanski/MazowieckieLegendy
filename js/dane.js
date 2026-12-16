@@ -23,7 +23,7 @@ window.GRA = {
     adresStrony: "https://jurekszymanski.github.io/MazowieckieLegendy/",
     // Link do ankiety ewaluacyjnej (Google Forms)
     ankietaUrl: "",                // [DO UZUPEŁNIENIA]
-    szkola: "[DO UZUPEŁNIENIA: nazwa szkoły]",
+    szkola: "Szkoła Podstawowa nr 77 im. Wandy Chotomskiej w Warszawie",
     // Muzyka w tle: "" = muzyka generowana na żywo w przeglądarce (utwór własny, bez licencji).
     // Można wpisać własny plik, np. "audio/muzyka.mp3" (tylko utwór własny lub na licencji CC0 / CC BY!).
     muzykaPlik: "",
