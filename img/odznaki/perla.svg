@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 128" width="120" height="128">
+<title>Odznaka: perła</title>
+<defs><linearGradient id="z" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc84"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a12"/></linearGradient></defs>
+<path d="M-26,40 L-34,66 L-20,58 L-12,68 L-6,44 Z M26,40 L34,66 L20,58 L12,68 L6,44 Z" fill="#9b2f1f" stroke="#3b2a1a" stroke-width="2"/>
+<circle r="54" fill="url(#z)" stroke="#3b2a1a" stroke-width="3"/>
+<circle r="54" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="2 5" transform="scale(.9)"/>
+<circle r="42" fill="#22304a" stroke="#3b2a1a" stroke-width="2.5"/>
+<path d="M-28,4 Q0,-40 28,4" fill="none" stroke="#c9a227" stroke-width="1.5"/><circle cx="-28.2" cy="3.7" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="-23.8" cy="-4.3" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="-17.2" cy="-10.6" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="-9.0" cy="-14.6" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="-0.0" cy="-16.0" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="9.0" cy="-14.6" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="17.2" cy="-10.6" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="23.8" cy="-4.3" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="28.2" cy="3.7" r="5.2" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="0" cy="12" r="15" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="2.5"/><circle cx="-5" cy="7" r="4.5" fill="#fff"/><circle cx="-18" cy="30" r="5" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/><circle cx="17" cy="32" r="4.5" fill="#fbf6ea" stroke="#3b2a1a" stroke-width="1.5"/>
+</svg>

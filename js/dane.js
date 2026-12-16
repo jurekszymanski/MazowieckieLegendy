@@ -35,7 +35,7 @@ window.GRA = {
   punktacja: {
     zagadka: [100, 50, 20],        // za trafienie w 1., 2., 3. (i kolejnej) próbie
     faktCzyMit: 20,                // za każde trafione stwierdzenie
-    sekret: 50                     // za znalezienie ukrytego stworzenia na mapie
+    sekret: 50                     // za znalezienie ukrytego sekretu na mapie
   },
 
   /* ---------- PROLOG (ekran startowy gry) ---------- */
@@ -53,14 +53,14 @@ window.GRA = {
   // Punkt „Warszawa” na mapie Mazowsza – po kliknięciu przybliża plan miasta
   warszawaNaMapie: { x: 472, y: 504, etykieta: "lewo" },
 
-  /* ---------- SEKRETY (ukryte stworzenia na mapie Mazowsza) ---------- */
+  /* ---------- SEKRETY (ukryte na mapie Mazowsza) ---------- */
   sekrety: [
-    { id: "pies",  nazwa: "Czarny pies z Czerska", pozycja: { x: 560, y: 640 },
-      ikona: "img/odznaki/pies.svg",
-      komunikat: "Oto czarny pies, strażnik lochów Czerska! Nie warczy – chyba Cię polubił." },
+    { id: "perla", nazwa: "Perła królowej Bony", pozycja: { x: 560, y: 640 },
+      ikona: "img/odznaki/perla.svg",
+      komunikat: "Znalazłeś jedną z rozsypanych pereł królowej Bony! Tej Biała Dama już nie zgubi." },
     { id: "sroka", nazwa: "Sroka z Liwu", pozycja: { x: 712, y: 410 },
       ikona: "img/odznaki/sroka.svg",
-      komunikat: "Oto sroka – złodziejka błyskotek z Liwu! To ona zna prawdę o pierścieniach." }
+      komunikat: "Oto sroka z Liwu! To w sroczym gnieździe odnalazły się pierścienie Ludwiki." }
   ],
 
   /* ---------- PRZYSTANKI (kolejność = kolejność na szlaku) ---------- */
@@ -70,29 +70,27 @@ window.GRA = {
     {
       id: "czersk",
       nazwa: "Zamek w Czersku",
-      podtytul: "Podziemne lochy królowej Bony i strażnicy skarbów",
+      podtytul: "Biała Dama i perły królowej Bony",
       mapa: "mazowsze",
       pozycja: { x: 517, y: 593 },
       etykieta: "prawo",      // położenie podpisu: "dol", "prawo", "lewo" lub "gora"
-      odznaka: { id: "bona", nazwa: "Strażnik skarbu Bony", ikona: "img/odznaki/bona.svg" },
+      odznaka: { id: "bona", nazwa: "Strażnik pereł Bony", ikona: "img/odznaki/bona.svg" },
 
       legenda: {
         tekst: [
-          "Gdy nad doliną Wisły zapada gęsta mgła, z głębokich lochów czerskiego zamku dobiega głuchy szczęk żelaza. Według starych przekazów pod wzgórzem ciągnie się sieć zasypanych tuneli, które miały prowadzić aż do samej Warszawy.",
-          "W jednej z ukrytych komnat spoczywają nieprzebrane skarby pozostawione przez królową Bonę, gdy w pośpiechu opuszczała Polskę. Złota strzegą widma dawnych mazowieckich rycerzy zakutych w ciężkie zbroje oraz ogromny, czarny pies o oczach płonących jak rozżarzone węgle.",
-          "Śmiałkowie, którzy próbowali odnaleźć wejście do skarbca, słyszeli z ciemności ostrzegawcze warczenie i widzieli cienie przesuwające się wzdłuż ceglanych murów. Mówi się, że skarb ukaże się tylko temu, kto odgadnie tajemnicę trzech zamkowych wież i nie ulęknie się strażników z zaświatów."
+          "Z zamkiem w Czersku wiąże się opowieść o królowej Bonie i zagubionych perłach. Podobno w 1556 roku, kiedy królowa wyjeżdżała z Polski do Włoch, pękł sznur, na którym były nawleczone jej perły. Klejnoty rozsypały się po zamkowej posadzce. Służba chciała je pozbierać, ale królowa nie pozwoliła na to.",
+          "Od tamtej pory, jak głosi legenda, w czasie pełni księżyca po zamku pojawia się Biała Dama. Ma zbierać rozsypane perły, ale za każdym razem klejnoty wymykają jej się z rąk i znów spadają na ziemię. Podobno można ją spotkać nocą, gdy na zamkowych murach robi się cicho."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/czersk.mp3" – nagranie uczniów
-        ilustracja: { plik: "img/ilustracje/czersk.svg", opis: "Nocny widok zamku w Czersku z trzema wieżami i czarnym psem o płonących oczach",
+        ilustracja: { plik: "img/ilustracje/czersk.svg", opis: "Nocny widok zamku w Czersku z trzema wieżami i zjawa Białej Damy nad rozsypanymi perłami",
                       autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
 
       fakty: {
         tekst: [
-          "Zamek w Czersku to jedna z najważniejszych warowni dawnego Mazowsza, wzniesiona na przełomie XIV i XV wieku przez księcia mazowieckiego Janusza I Starszego na miejscu wcześniejszego grodu.",
-          "Przez stulecia Czersk był stolicą księstwa i ważnym ośrodkiem handlowym – dawniej tuż pod zamkowym wzgórzem płynęła Wisła (rzeka zmieniła swoje koryto dopiero w XVII wieku).",
-          "W XVI wieku zamek przeszedł w ręce królowej Bony Sforzy, która rozbudowała warownię i rozwinęła wokół niej uprawę winorośli oraz sadownictwo – stąd do dziś okolice te słyną z sadów.",
-          "Zamek został poważnie zniszczony podczas potopu szwedzkiego w 1656 roku. Do dziś zachowały się potężne mury obwodowe oraz trzy charakterystyczne wieże: Bramna (czworoboczna) oraz dwie okrągłe – Zachodnia i Południowa."
+          "Zamek w Czersku powstał na przełomie XIV i XV wieku z inicjatywy księcia mazowieckiego Janusza I Starszego. Zbudowano go na miejscu wcześniejszego grodu. Czersk był wtedy ważnym ośrodkiem Mazowsza i siedzibą książąt.",
+          "Dawniej w pobliżu zamkowego wzgórza płynęła Wisła. Z czasem rzeka zmieniła swój bieg, a jej dawne koryto pozostało w postaci jeziora. W XVI wieku zamkiem zajmowała się królowa Bona, która przyczyniła się do jego rozbudowy. W okolicy rozwijały się też uprawy owoców i winorośli. Nie oznacza to jednak, że to właśnie Bona zapoczątkowała je w Czersku.",
+          "Zamek został poważnie zniszczony podczas potopu szwedzkiego w 1656 roku. Do dziś można zobaczyć jego ruiny, mury obronne i trzy wieże: bramną oraz dwie okrągłe."
         ],
         // [DO UZUPEŁNIENIA] zdjęcie zamku z Wikimedia Commons, np.:
         // zdjecie: { plik: "img/przystanki/czersk.jpg", opis: "Ruiny zamku w Czersku", autor: "Jan Kowalski", licencja: "CC BY-SA 4.0", zrodloUrl: "https://commons.wikimedia.org/wiki/File:..." }
@@ -101,32 +99,32 @@ window.GRA = {
 
       // Stwierdzenia do mini-gry „Fakt czy legenda?” – DO WERYFIKACJI z nauczycielem historii
       faktCzyMit: [
-        { tekst: "Dawniej tuż pod zamkowym wzgórzem w Czersku płynęła Wisła.", fakt: true,
-          wyjasnienie: "To fakt! Wisła zmieniła koryto w XVII wieku i dziś płynie kilka kilometrów od zamku." },
-        { tekst: "Z lochów zamku w Czersku prowadzi podziemny tunel aż do Warszawy.", fakt: false,
-          wyjasnienie: "To legenda. Takiego tunelu nigdy nie odnaleziono – opowieści o tajnych przejściach krążą wokół wielu polskich zamków." },
-        { tekst: "Królowa Bona rozwinęła wokół Czerska sadownictwo i uprawę winorośli.", fakt: true,
-          wyjasnienie: "To fakt! Dzięki temu okolice Czerska i Grójca do dziś słyną z sadów." }
+        { tekst: "Dawniej w pobliżu zamkowego wzgórza w Czersku płynęła Wisła.", fakt: true,
+          wyjasnienie: "To fakt! Rzeka zmieniła bieg, a po jej dawnym korycie zostało jezioro." },
+        { tekst: "W czasie pełni księżyca po zamku w Czersku chodzi Biała Dama i zbiera perły królowej Bony.", fakt: false,
+          wyjasnienie: "To legenda. Opowieść o rozsypanych perłach i Białej Damie jest podaniem, a nie potwierdzonym wydarzeniem." },
+        { tekst: "W XVI wieku królowa Bona przyczyniła się do rozbudowy zamku w Czersku.", fakt: true,
+          wyjasnienie: "To fakt! Bona zarządzała zamkiem w XVI wieku. Uwaga: to nie znaczy, że to ona zapoczątkowała w okolicy uprawy owoców." }
       ],
 
       // Pula pytań – w każdej grze losowane jest JEDNO pytanie, a odpowiedzi są tasowane.
       // „poprawna” to numer poprawnej odpowiedzi liczony od 0 (w kolejności zapisanej tutaj).
-      nagroda: "Brawo! Ominąłeś strażników lochów.",
+      nagroda: "Brawo! Biała Dama pozwoliła Ci przejść.",
       zagadki: [
         { pytanie: "Która z poniższych informacji o Zamku w Czersku jest prawdziwa?",
           odpowiedzi: ["Zamek zbudowano w XIX wieku jako pałac letni dla królów Polski.",
-                       "Dawniej tuż u podnóża zamkowego wzgórza płynęła rzeka Wisła, zanim zmieniła swoje koryto.",
+                       "Dawniej w pobliżu zamkowego wzgórza płynęła Wisła, zanim zmieniła swój bieg.",
                        "Królowa Bona kazała zburzyć wszystkie zamkowe wieże."],
           poprawna: 1, podpowiedz: "Wróć do części „Prawda historyczna” i poszukaj informacji o rzece." },
         { pytanie: "Który książę mazowiecki wzniósł murowany zamek w Czersku?",
           odpowiedzi: ["Janusz I Starszy", "Bolesław Krzywousty", "Zygmunt III Waza"],
-          poprawna: 0, podpowiedz: "Ten sam książę zbudował też zamek w Liwie." },
+          poprawna: 0, podpowiedz: "Z inicjatywy tego samego księcia zaczęto też budować zamek w Liwie." },
         { pytanie: "Ile wież zamku w Czersku zachowało się do dziś?",
           odpowiedzi: ["Dwie", "Trzy", "Pięć"],
-          poprawna: 1, podpowiedz: "Legenda wspomina o „tajemnicy zamkowych wież” – policz je w części o faktach." },
-        { pytanie: "Z czego do dziś słyną okolice Czerska dzięki królowej Bonie?",
-          odpowiedzi: ["Z kopalni soli", "Z hut szkła", "Z sadów owocowych"],
-          poprawna: 2, podpowiedz: "Królowa Bona sprowadziła tu uprawę winorośli i…" }
+          poprawna: 1, podpowiedz: "Policz wieże wymienione w ostatnim akapicie „Prawdy historycznej”." },
+        { pytanie: "Co, według legendy, rozsypało się na zamkowej posadzce, gdy królowa Bona wyjeżdżała do Włoch?",
+          odpowiedzi: ["Złote monety", "Perły z zerwanego sznura", "Klucze do skarbca"],
+          poprawna: 1, podpowiedz: "Wróć do pierwszego akapitu legendy – co pękło?" }
       ]
     },
 
@@ -142,9 +140,9 @@ window.GRA = {
 
       legenda: {
         tekst: [
-          "O północy, gdy wiatr hula po dziedzińcu zamku w Liwie, na galeriach i w oknach gotyckiej wieży pojawia się eteryczna postać kobiety w długiej, szeleszczącej żółtej sukni. To Ludwika z Szujskich Kuczyńska, żona dawnego kasztelana liwskiego.",
-          "Przed wiekami mąż obdarował ją trzema bezcennymi pierścieniami. Gdy biżuteria w tajemniczy sposób zniknęła ze szkatułki, zazdrosny kasztelan oskarżył żonę o niewierność i oddanie klejnotów kochankowi. Nie uwierzył w jej łzy i przysięgi – skazał ją na śmierć przez ścięcie na zamkowym dziedzińcu.",
-          "Dopiero po latach, podczas remontu zamkowego dachu, w starym gnieździe sroki odnaleziono wszystkie trzy zaginione pierścienie. Niewinna Ludwika nie zaznała jednak spokoju – jej duch wciąż powraca na mury w żółtej sukni, szukając sprawiedliwości."
+          "Według legendy na zamku w Liwie pojawia się czasem duch kobiety w żółtej sukni. Nazywa się ją Żółtą Damą, a ma nią być Ludwika z Szujskich Kuczyńska, żona kasztelana liwskiego.",
+          "Podobno jej mąż podarował jej trzy cenne pierścienie. Kiedy klejnoty zaginęły, oskarżył żonę o to, że oddała je innemu mężczyźnie. Ludwika przysięgała, że jest niewinna, ale mąż jej nie uwierzył. Kobieta została skazana na śmierć.",
+          "Dopiero po jej śmierci pierścienie miały się odnaleźć w gnieździe sroki. Mąż zrozumiał wtedy, że niesłusznie oskarżył żonę. Legenda mówi, że z rozpaczy rzucił się z zamkowej wieży. Od tej pory duch Ludwiki ma czasem pojawiać się na zamku i pokazywać dłonie, jakby chciała udowodnić, że nie miała nic wspólnego ze zniknięciem pierścieni."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/liw.mp3"
         ilustracja: { plik: "img/ilustracje/liw.svg", opis: "Gotycka wieża zamku w Liwie nocą, zjawa w żółtej sukni i sroka na dachu",
@@ -153,10 +151,10 @@ window.GRA = {
 
       fakty: {
         tekst: [
-          "Zamek w Liwie wzniesiono w pierwszej połowie XV wieku (również z inicjatywy księcia Janusza I Starszego) na sztucznie usypanej wyspie wśród bagien doliny rzeki Liwiec.",
-          "Warownia miała kluczowe znaczenie strategiczne – strzegła wschodniej granicy Księstwa Mazowieckiego oraz przeprawy handlowej prowadzącej na Litwę i Ruś. W XVI wieku zamek przebudowano z inicjatywy królowej Bony, podwyższając m.in. wieżę bramną.",
-          "Podobnie jak Czersk, liwska twierdza ucierpiała podczas wojen szwedzkich, a w XIX wieku częściowo ją rozebrano. W czasie II wojny światowej okupanci planowali rozbiórkę ruin na materiał budowlany, lecz uratował je polski archeolog Otto Warpechowski, przekonując Niemców, że to… zabytkowy zamek krzyżacki.",
-          "Obecnie w odbudowanym dworze mieści się jedno z największych muzeów broni w Polsce – Muzeum Zbrojownia na Zamku w Liwie."
+          "Zamek w Liwie zaczęto budować na początku XV wieku z inicjatywy księcia mazowieckiego Janusza I Starszego. Powstał na sztucznej wyspie otoczonej bagnami w dolinie rzeki Liwiec. Takie położenie utrudniało wrogom dotarcie do zamku. Warownia miała pilnować ważnej granicy Mazowsza oraz przeprawy przez rzekę.",
+          "Po śmierci Janusza I budowę kontynuował jego wnuk, książę Bolesław IV. W XVI wieku zamek rozbudowano, a w latach 1547–1556 zarządzała nim królowa Bona. Za jej czasów podwyższono między innymi wieżę bramną.",
+          "Zamek ucierpiał podczas wojen szwedzkich. W XIX wieku część budowli rozebrano, ponieważ chciano wykorzystać cegły do innych celów. W czasie II wojny światowej Otto Warpechowski zaangażował się w ratowanie ruin. Według znanej opowieści przekonał niemieckie władze, że jest to zamek krzyżacki, dzięki czemu uniknął rozbiórki. Dziś mieści się tu Muzeum Zbrojownia.",
+          "Historia Ludwiki i pierścieni jest legendą, a nie potwierdzonym wydarzeniem historycznym."
         ],
         zdjecie: null   // [DO UZUPEŁNIENIA] zdjęcie z Wikimedia Commons (jak w Czersku)
       },
@@ -166,23 +164,23 @@ window.GRA = {
           wyjasnienie: "To fakt! Bagna i woda chroniły zamek przed atakami lepiej niż wysokie mury." },
         { tekst: "Duch Żółtej Damy co noc przechadza się po murach zamku.", fakt: false,
           wyjasnienie: "To legenda – choć muzeum w Liwie chętnie ją opowiada, a w zamku odbywają się nawet nocne zwiedzania." },
-        { tekst: "Zamek ocalał w czasie II wojny światowej, bo archeolog przekonał Niemców, że to budowla krzyżacka.", fakt: true,
-          wyjasnienie: "To fakt (według przekazów muzeum)! Otto Warpechowski uratował ruiny sprytnym fortelem." }
+        { tekst: "Pierścienie Ludwiki naprawdę odnaleziono w gnieździe sroki.", fakt: false,
+          wyjasnienie: "To legenda. Historia Ludwiki i pierścieni nie jest potwierdzonym wydarzeniem historycznym." }
       ],
 
       nagroda: "Rozwikłałeś zagadkę Żółtej Damy!",
       zagadki: [
-        { pytanie: "Kto w rzeczywistości ukradł pierścienie kasztelanowej Ludwiki, doprowadzając do jej tragicznej śmierci?",
-          odpowiedzi: ["Zazdrosny dworzanin", "Sroka, która ukryła je w gnieździe na dachu", "Wędrowny kupiec z Litwy"],
-          poprawna: 1, podpowiedz: "Przeczytaj jeszcze raz zakończenie legendy – co znaleziono podczas remontu dachu?" },
+        { pytanie: "Gdzie, według legendy, odnaleziono trzy zaginione pierścienie Ludwiki?",
+          odpowiedzi: ["W zamkowej studni", "W gnieździe sroki", "W skrzyni w piwnicy"],
+          poprawna: 1, podpowiedz: "Przeczytaj jeszcze raz ostatni akapit legendy." },
         { pytanie: "Nad jaką rzeką, wśród bagien, zbudowano zamek w Liwie?",
           odpowiedzi: ["Nad Pilicą", "Nad Liwcem", "Nad Narwią"],
           poprawna: 1, podpowiedz: "Nazwa rzeki jest bardzo podobna do nazwy zamku." },
         { pytanie: "Co mieści się dziś w zamku w Liwie?",
           odpowiedzi: ["Muzeum Zbrojownia – muzeum broni", "Muzeum Fryderyka Chopina", "Szkoła rycerska"],
           poprawna: 0, podpowiedz: "Zajrzyj do ostatniego akapitu „Prawdy historycznej”." },
-        { pytanie: "Jak archeolog Otto Warpechowski uratował zamek podczas II wojny światowej?",
-          odpowiedzi: ["Ukrył go pod siatką maskującą", "Przekonał Niemców, że to zamek krzyżacki", "Odkupił ruiny od okupantów"],
+        { pytanie: "Jak, według znanej opowieści, Otto Warpechowski uratował ruiny zamku podczas II wojny światowej?",
+          odpowiedzi: ["Ukrył je pod siatką maskującą", "Przekonał niemieckie władze, że to zamek krzyżacki", "Odkupił ruiny od okupantów"],
           poprawna: 1, podpowiedz: "To był sprytny fortel – chodziło o rzekomych budowniczych zamku." }
       ]
     },
@@ -198,9 +196,9 @@ window.GRA = {
 
       legenda: {
         tekst: [
-          "W głębokich, wilgotnych piwnicach jednej z kamienic przy ulicy Krzywe Koło na warszawskim Starym Mieście zalęgło się niegdyś monstrum zrodzone z jajka zniesionego przez starego koguta i wysiedzianego przez ropuchę.",
-          "Bazyliszek miał łeb koguta, błoniaste skrzydła i łuskowaty ogon węża, a jego przerażający wzrok natychmiast zamieniał każdego śmiałka w zimny kamień. Ludzie znikali w lochach bez śladu, a mieszkańcy Starego Miasta drżeli ze strachu, bojąc się zejść po zapasy do własnych piwnic.",
-          "Potwora pokonał dopiero sprytny wędrowny krawczyk (według innej wersji – śląski czeladnik). Zszedł do mrocznych podziemi okryty szczelnie płaszczem z naszytymi dziesiątkami małych lusterek. Gdy bestia wyskoczyła z cienia, ujrzała własne odbicie i padła rażona swoim własnym, zabójczym spojrzeniem."
+          "Dawno temu, według warszawskiej legendy, w piwnicy jednej z kamienic przy ulicy Krzywe Koło mieszkał straszny potwór – Bazyliszek. Podobno narodził się z jajka zniesionego przez starego koguta i wysiedzianego przez ropuchę. Miał wygląd dziwnego gada, a jego spojrzenie było tak groźne, że każdy, kto na niego popatrzył, zamieniał się w kamień.",
+          "Wielu śmiałków próbowało pokonać potwora, ale nikt nie wracał z piwnicy. W końcu udało się to człowiekowi, który wykorzystał lustro. Zszedł do podziemi i pokazał Bazyliszkowi jego własne odbicie. Potwór zobaczył samego siebie i zginął od własnego spojrzenia.",
+          "W różnych wersjach legendy pojawiają się różni bohaterowie. W jednej z najbardziej znanych opowieści jest to człowiek wypuszczony z lochu ratuszowego, który odważył się zejść do piwnicy z lustrem."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/bazyliszek.mp3"
         ilustracja: { plik: "img/ilustracje/bazyliszek.svg", opis: "Ciemna piwnica z beczkami, sylwetka Bazyliszka o świecących oczach i lustro",
@@ -209,35 +207,36 @@ window.GRA = {
 
       fakty: {
         tekst: [
-          "Ulica Krzywe Koło to jedna z najstarszych ulic warszawskiej Starówki, istniejąca już w XIV wieku. Jej charakterystyczny, łukowaty kształt wynika z tego, że biegła wzdłuż wewnętrznej linii średniowiecznych murów obronnych miasta – stąd jej nazwa.",
-          "W dawnej Warszawie kamienice kupieckie miały wielopoziomowe, głębokie i ciemne piwnice, w których składowano beczki z winem i towary.",
-          "W czasach, gdy nie znano elektryczności, w piwnicach mógł gromadzić się dwutlenek węgla z fermentującego wina – gaz bez zapachu, który powoduje omdlenia, a nawet uduszenie. Ludzie schodzący pod ziemię tracili przytomność lub ginęli. Tak, według popularnego wyjaśnienia, rodziły się opowieści o potworze zabijającym jednym spojrzeniem."
+          "Krzywe Koło to jedna z najstarszych ulic warszawskiego Starego Miasta. Jej początki sięgają czasów lokacji miasta, czyli przełomu XIII i XIV wieku. Ulica ma charakterystyczny, zakrzywiony kształt. Jej przebieg wiąże się z dawnym układem miasta i średniowiecznymi murami obronnymi.",
+          "W dawnych kamienicach znajdowały się piwnice, w których przechowywano różne towary. Były one ciemne i wilgotne, a zejście do nich bez dobrego oświetlenia mogło być niebezpieczne.",
+          "Czasem można spotkać się z wyjaśnieniem, że legenda o Bazyliszku powstała przez niebezpieczne gazy zbierające się w piwnicach. Nie ma jednak pewności, że właśnie tak było. Lepiej traktować to jako jedną z możliwych hipotez, a nie udowodniony fakt.",
+          "Legenda o Bazyliszku jest jedną z najbardziej znanych warszawskich opowieści. Przypomina, jak dawniej ludzie próbowali wyjaśniać tajemnicze i niewytłumaczalne wydarzenia."
         ],
         zdjecie: null   // [DO UZUPEŁNIENIA]
       },
 
       faktCzyMit: [
-        { tekst: "Ulica Krzywe Koło biegnie łukiem wzdłuż dawnych murów obronnych Starego Miasta.", fakt: true,
-          wyjasnienie: "To fakt! Kształt ulicy „odrysowuje” linię średniowiecznych murów." },
+        { tekst: "Krzywe Koło to jedna z najstarszych ulic warszawskiego Starego Miasta.", fakt: true,
+          wyjasnienie: "To fakt! Początki ulicy sięgają lokacji miasta na przełomie XIII i XIV wieku." },
         { tekst: "Bazyliszek wykluł się z jaja zniesionego przez koguta i wysiedzianego przez ropuchę.", fakt: false,
           wyjasnienie: "To legenda. Koguty nie znoszą jaj – to motyw ze średniowiecznych bestiariuszy." },
-        { tekst: "W głębokich piwnicach z fermentującym winem mógł gromadzić się groźny dla ludzi gaz.", fakt: true,
-          wyjasnienie: "To fakt! Dwutlenek węgla jest cięższy od powietrza i zbiera się nisko – w piwnicach." }
+        { tekst: "Bazyliszka pokonano za pomocą lustra – potwór zginął od własnego spojrzenia.", fakt: false,
+          wyjasnienie: "To legenda. Nawet wyjaśnienie, że legendę wywołały gazy w piwnicach, jest tylko hipotezą, a nie udowodnionym faktem." }
       ],
 
       nagroda: "Pokonałeś Bazyliszka sprytem!",
       zagadki: [
-        { pytanie: "Skąd wzięła się nazwa warszawskiej ulicy Krzywe Koło, przy której według legendy mieszkał Bazyliszek?",
-          odpowiedzi: ["Od krzywego koła wozu, które zgubił tam król Zygmunt III Waza.",
-                       "Od łukowatego kształtu ulicy wytyczonej wzdłuż średniowiecznych murów obronnych miasta.",
-                       "Od kształtu lustra, którym pokonano potwora."],
+        { pytanie: "Z czym, według „Prawdy historycznej”, wiąże się zakrzywiony przebieg ulicy Krzywe Koło?",
+          odpowiedzi: ["Z krzywym kołem wozu, które zgubił tam król Zygmunt III Waza.",
+                       "Z dawnym układem miasta i średniowiecznymi murami obronnymi.",
+                       "Z kształtem lustra, którym pokonano potwora."],
           poprawna: 1, podpowiedz: "Spójrz na plan Starego Miasta – jak biegnie ulica względem murów?" },
-        { pytanie: "Czym sprytny krawczyk pokonał Bazyliszka?",
-          odpowiedzi: ["Mieczem wykutym przez kowala", "Płaszczem z naszytymi lusterkami", "Pochodnią i ogniem"],
+        { pytanie: "Czym, według legendy, pokonano Bazyliszka?",
+          odpowiedzi: ["Mieczem wykutym przez kowala", "Lustrem, w którym potwór zobaczył własne odbicie", "Pochodnią i ogniem"],
           poprawna: 1, podpowiedz: "Potwór zginął od własnego spojrzenia…" },
-        { pytanie: "Co naprawdę mogło powodować omdlenia ludzi w głębokich piwnicach z winem?",
-          odpowiedzi: ["Dwutlenek węgla z fermentującego wina", "Jad węży mieszkających w piwnicach", "Duchy dawnych kupców"],
-          poprawna: 0, podpowiedz: "Ten gaz jest cięższy od powietrza i zbiera się nisko." },
+        { pytanie: "Jak należy traktować wyjaśnienie, że legenda o Bazyliszku powstała przez niebezpieczne gazy w piwnicach?",
+          odpowiedzi: ["Jako udowodniony fakt naukowy", "Jako jedną z możliwych hipotez", "Jako dalszy ciąg legendy"],
+          poprawna: 1, podpowiedz: "Przeczytaj trzeci akapit „Prawdy historycznej” – czy jest tam pewność?" },
         { pytanie: "Z czego, według legendy, wykluł się Bazyliszek?",
           odpowiedzi: ["Z jaja zniesionego przez koguta i wysiedzianego przez ropuchę", "Z kamienia z murów obronnych", "Z beczki starego wina"],
           poprawna: 0, podpowiedz: "Wróć do pierwszego akapitu legendy." }
@@ -256,9 +255,9 @@ window.GRA = {
 
       legenda: {
         tekst: [
-          "Pod potężnymi, ceglanymi podziemiami Zamku Ostrogskich przy ulicy Tamka rozciąga się ponoć mroczne, podziemne jezioro. Po jego czarnej tafli pływa zaklęta w Złotą Kaczkę piękna księżniczka, strzegąca niewyobrażalnych bogactw.",
-          "Pewnej nocy do podziemi dotarł ubogi warszawski szewczyk, Lutek. Złota Kaczka wręczyła mu sakiewkę ze stu złotymi dukatami i postawiła jeden warunek: chłopak musi wydać wszystkie pieniądze w ciągu jednego dnia wyłącznie na własne zachcianki – nie wolno mu podzielić się ani jednym groszem z nikim innym. Jeśli wypełni warunek, otrzyma cały podziemny skarbiec.",
-          "Lutek przez cały dzień ucztował i kupował drogie stroje, lecz pod wieczór zostało mu zaledwie kilka groszy. Wtedy na jego drodze stanął głodny, stary żołnierz-żebrak. Szewczyk bez wahania oddał mu ostatnie pieniądze. W tej samej chwili rozległ się huk, zamek zadrżał, a Złota Kaczka zniknęła na zawsze – chłopak stracił skarb, ale ocalił dobre serce."
+          "Podobno w podziemiach Zamku Ostrogskich znajduje się tajemnicze jezioro, po którym pływa Złota Kaczka. Tak naprawdę jest ona zaklętą księżniczką. Według legendy pewnej nocy do podziemi trafił ubogi szewczyk o imieniu Lutek.",
+          "Złota Kaczka obiecała mu wielki skarb. Dała mu sto dukatów, ale postawiła jeden warunek: musiał wydać wszystkie pieniądze w ciągu jednego dnia i nie mógł nikomu nic podarować. Lutek kupował ubrania, jedzenie i różne rzeczy, żeby spełnić polecenie.",
+          "Pod koniec dnia spotkał jednak biednego, starszego człowieka i oddał mu część pieniędzy. W ten sposób złamał zakaz Złotej Kaczki. Skarb przepadł, a wszystkie kupione rzeczy zniknęły. Lutek nie zdobył bogactwa, ale zrozumiał, że ważniejsze od złota jest dobre serce. Postanowił uczciwie pracować i sam zapracować na lepsze życie."
         ],
         audio: "",   // [DO UZUPEŁNIENIA] np. "audio/zlota-kaczka.mp3"
         ilustracja: { plik: "img/ilustracje/kaczka.svg", opis: "Złota Kaczka w koronie na czarnym podziemnym jeziorze pod ceglanymi sklepieniami",
@@ -267,9 +266,9 @@ window.GRA = {
 
       fakty: {
         tekst: [
-          "Zamek Ostrogskich (Pałac Gnińskich-Ostrogskich) na warszawskiej Skarpie Wiślanej to barokowa rezydencja z końca XVII wieku, zaprojektowana przez wybitnego architekta Tylmana z Gameren.",
-          "Budowlę wzniesiono na ogromnym, ceglanym bastionie z potężnymi sklepionymi kazamatami, które miały wyrównać strome zbocze skarpy i chronić pałac przed osunięciem. To właśnie te monumentalne, tajemnicze podziemia rozpalały wyobraźnię warszawiaków, dając początek legendzie o podziemnym jeziorze.",
-          "Zamek został niemal całkowicie zniszczony podczas Powstania Warszawskiego w 1944 roku, a po wojnie pieczołowicie odbudowany. Dziś w jego wnętrzach mieści się nowoczesne Muzeum Fryderyka Chopina."
+          "Budynek przy ulicy Tamka, nazywany Zamkiem Ostrogskich, to barokowy pałac Gnińskich, zaprojektowany przez architekta Tylmana z Gameren. Powstał pod koniec XVII wieku. Nazwa „Zamek Ostrogskich” nawiązuje do wcześniejszej historii tego miejsca i rodziny Ostrogskich.",
+          "Pałac stoi na warszawskiej skarpie. Pod budynkiem znajdują się masywne, sklepione pomieszczenia i konstrukcje związane z dawnym bastionem. Nie ma jednak dowodów na to, że pod pałacem naprawdę znajdowało się jezioro – należy ono do legendy o Złotej Kaczce.",
+          "Budynek został poważnie zniszczony w 1944 roku, a po wojnie odbudowano go. Obecnie mieści się w nim Muzeum Fryderyka Chopina. Można więc powiedzieć, że miejsce, które kojarzy się z legendą o ukrytym skarbie, dziś jest związane z muzyką jednego z najbardziej znanych polskich kompozytorów."
         ],
         zdjecie: null   // [DO UZUPEŁNIENIA]
       },
@@ -278,9 +277,9 @@ window.GRA = {
         { tekst: "Pałac Ostrogskich zaprojektował architekt Tylman z Gameren.", fakt: true,
           wyjasnienie: "To fakt! Tylman z Gameren zaprojektował też wiele innych barokowych budowli w Warszawie." },
         { tekst: "Pod zamkiem znajduje się podziemne jezioro, w którym pływa Złota Kaczka.", fakt: false,
-          wyjasnienie: "To legenda. Pod zamkiem są ceglane, sklepione kazamaty bastionu – bez jeziora i bez kaczki." },
+          wyjasnienie: "To legenda. Pod pałacem są masywne, sklepione pomieszczenia związane z dawnym bastionem, ale nie ma dowodów na istnienie jeziora." },
         { tekst: "Zamek Ostrogskich został zniszczony w 1944 roku i odbudowany po wojnie.", fakt: true,
-          wyjasnienie: "To fakt! Podobnie jak większość zabytków Warszawy po Powstaniu Warszawskim." }
+          wyjasnienie: "To fakt! Dziś w odbudowanym budynku mieści się Muzeum Fryderyka Chopina." }
       ],
 
       nagroda: "Złota Kaczka odsłoniła swój sekret!",
@@ -288,15 +287,15 @@ window.GRA = {
         { pytanie: "Co obecnie mieści się w odbudowanym Zamku Ostrogskich przy ulicy Tamka w Warszawie?",
           odpowiedzi: ["Muzeum Fryderyka Chopina", "Siedziba Sejmu Rzeczypospolitej Polskiej", "Muzeum Zbrojownia"],
           poprawna: 0, podpowiedz: "Ten muzyk urodził się w Żelazowej Woli na Mazowszu…" },
-        { pytanie: "Kto zaprojektował barokowy Pałac Gnińskich-Ostrogskich?",
+        { pytanie: "Kto zaprojektował barokowy pałac Gnińskich, nazywany Zamkiem Ostrogskich?",
           odpowiedzi: ["Dominik Merlini", "Tylman z Gameren", "Jan Matejko"],
           poprawna: 1, podpowiedz: "To architekt pochodzący z Niderlandów, działający w XVII-wiecznej Warszawie." },
-        { pytanie: "Co szewczyk Lutek zrobił z ostatnimi groszami od Złotej Kaczki?",
-          odpowiedzi: ["Kupił sobie nowe buty", "Wrzucił je do Wisły", "Oddał głodnemu żołnierzowi-żebrakowi"],
-          poprawna: 2, podpowiedz: "Lutek stracił skarb, ale ocalił dobre serce." },
-        { pytanie: "Na czym zbudowano pałac, którego podziemia dały początek legendzie o jeziorze?",
-          odpowiedzi: ["Na ceglanym bastionie z kazamatami", "Na wyspie na Wiśle", "Na dawnym cmentarzu"],
-          poprawna: 0, podpowiedz: "Podziemia miały chronić pałac przed osunięciem ze skarpy." }
+        { pytanie: "Czym szewczyk Lutek złamał zakaz Złotej Kaczki?",
+          odpowiedzi: ["Kupił sobie nowe buty", "Wrzucił dukaty do Wisły", "Oddał część pieniędzy biednemu, starszemu człowiekowi"],
+          poprawna: 2, podpowiedz: "Lutek stracił skarb, ale zrozumiał, że ważniejsze od złota jest dobre serce." },
+        { pytanie: "Co naprawdę znajduje się pod pałacem przy ulicy Tamka?",
+          odpowiedzi: ["Masywne, sklepione pomieszczenia związane z dawnym bastionem", "Podziemne jezioro", "Tunel prowadzący do Czerska"],
+          poprawna: 0, podpowiedz: "Zajrzyj do drugiego akapitu „Prawdy historycznej”." }
       ]
     }
   ],
@@ -307,12 +306,42 @@ window.GRA = {
     gratulacje: "Gratulacje! Cały szlak mazowieckich legend przebyty, a prawda oddzielona od zmyśleń. Mury Czerska, Liwu i Warszawy skrywały nie tylko legendy, ale i prawdziwą historię Mazowsza – a ta jest prawdziwym skarbem."
   },
 
-  /* ---------- ŹRÓDŁA (bibliografia) – pojawiają się na stronie „Źródła” ---------- */
+  /* ---------- ŹRÓDŁA (bibliografia) – pojawiają się na stronie „Źródła” ----------
+     Każda pozycja: { tekst: "opis", url: "adres strony" } (url można pominąć). */
+  dostepDoZrodel: "16.12.2026",
   bibliografia: [
-    "„Mazowsze wczoraj, dziś i jutro” – publikacja konkursowa Konkursu wiedzy o Mazowszu.",
-    "Mazowiecki Serwis Turystyczny – opisy zamków w Czersku i Liwie. [DO UZUPEŁNIENIA: adres strony]",
-    "Muzeum Zbrojownia na Zamku w Liwie – strona muzeum. [DO UZUPEŁNIENIA: adres strony]",
-    "Muzeum Fryderyka Chopina (Zamek Ostrogskich) – strona muzeum. [DO UZUPEŁNIENIA: adres strony]",
-    "[DO UZUPEŁNIENIA: zbiór legend warszawskich / książka z biblioteki szkolnej]"
+    { tekst: "„Mazowsze wczoraj, dziś i jutro” – publikacja konkursowa Konkursu wiedzy o Mazowszu." },
+    // Czersk
+    { tekst: "Zamek w Czersku: „Co straszy w mazowieckich zamkach?”, Mazowsze. Serce Polski – opowieść o królowej Bonie, zgubionych perłach i Białej Damie.",
+      url: "https://bip.mazovia.pl/pl/pismo-samorzadu-wojewodztwa-mazowieckiego/mazowsze-serce-polski-nr-2-70-2024/co-straszy-w-mazowieckich-zamkach.html" },
+    { tekst: "Zamek w Czersku: Historia zamku – oficjalna strona zamku (królowa Bona, rozbudowa zamku, wieże).",
+      url: "https://zamekczersk.pl/historia_1556" },
+    { tekst: "Zamek w Czersku: „Czersk – stolica zapomnianego księstwa”, Zintegrowana Platforma Edukacyjna (początki grodu i zamku, Janusz I Starszy, dawne koryto Wisły).",
+      url: "https://zpe.gov.pl/a/ludzie-i-miejsca---z-dziejow-miejscowosci-i-regionu-w-sredniowieczu-czersk---stolica-zapomnianego-ksiestwa/DsXOH4Q0z" },
+    // Liw
+    { tekst: "Zamek w Liwie: Muzeum Zbrojownia na Zamku w Liwie – wirtualny spacer, legendy zamkowe (Ludwika z Szujskich Kuczyńska, trzy pierścienie, sroczne gniazdo).",
+      url: "https://liw.wkraj.pl/html5/index.php?id=81867" },
+    { tekst: "Zamek w Liwie: O muzeum – oficjalna strona Muzeum Zbrojowni (budowa zamku, sztuczna wyspa, Janusz I Starszy, królowa Bona).",
+      url: "https://liw-zamek.pl/o-muzeum/" },
+    { tekst: "Zamek w Liwie: Muzeum Zbrojownia na Zamku w Liwie – Starostwo Powiatowe w Węgrowie (zniszczenia zamku, Otto Warpechowski).",
+      url: "https://starostwo.powiatwegrowski.pl/turystyka/katalog/zabytki/muzeum-zbrojownia-na-zamku-w-liwie.558/" },
+    // Krzywe Koło
+    { tekst: "Bazyliszek: Legenda o Bazyliszku – Muzeum Warszawy (PDF).",
+      url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Bazyliszek-legenda.pdf" },
+    { tekst: "Bazyliszek: „75 lat Archiwum Państwowego w Warszawie w sercu Starówki” – Archiwum Państwowe w Warszawie.",
+      url: "https://warszawa.ap.gov.pl/75-lat-archiwum-panstwowego-w-warszawie-w-sercu-starowki/" },
+    { tekst: "Krzywe Koło: historia ulicy – „Życie Śródmieścia” 2019, nr 11 (Cyfrowe Mazowsze, PDF).",
+      url: "https://cyfrowemazowsze.pl/Content/74467/PDF/00080360_-_Zycie-Srodmiescia-bezpl-2019-nr-11-24-listopad.pdf" },
+    { tekst: "Krzywe Koło: Ulice Twojego Miasta – pochodzenie nazwy i kształtu ulicy.",
+      url: "https://ulicetwojegomiasta.pl/przewodnik/krzywe-kolo" },
+    // Zamek Ostrogskich
+    { tekst: "Złota Kaczka: Legenda o Złotej Kaczce – Muzeum Warszawy (PDF).",
+      url: "https://muzeumwarszawy.pl/wp-content/uploads/2020/04/Zlota-Kaczka-legenda.pdf" },
+    { tekst: "Złota Kaczka: Legendy warszawskie – Muzeum Warszawy.",
+      url: "https://muzeumwarszawy.pl/edukacja-online/legendy/" },
+    { tekst: "Zamek Ostrogskich: Pałac Ostrogskich – MultiMuzeum (pałac Gnińskich, Tylman z Gameren, odbudowa).",
+      url: "https://www.multimuzeum.com/obiekt/206" },
+    { tekst: "Zamek Ostrogskich: Tamka 41 – Warszawa1939 (architektura i zniszczenia wojenne).",
+      url: "https://www.warszawa1939.pl/obiekt/tamka-41" }
   ]
 };

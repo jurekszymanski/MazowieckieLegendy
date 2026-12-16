@@ -41,8 +41,17 @@
     };
   }
 
+  // Zapis z wcześniejszej wersji gry: sekret „czarny pies” zastąpiła „perła królowej Bony”
+  function migruj(d) {
+    if (!d) { return d; }
+    ["sekrety", "odznaki"].forEach(function (k) {
+      d[k] = (d[k] || []).map(function (id) { return id === "pies" ? "perla" : id; });
+    });
+    return d;
+  }
+
   var Stan = {
-    dane: czytaj(KLUCZ_STANU, null) || nowyStan(),
+    dane: migruj(czytaj(KLUCZ_STANU, null)) || nowyStan(),
 
     zapisz: function () { zapisz(KLUCZ_STANU, this.dane); },
 

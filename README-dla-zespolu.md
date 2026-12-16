@@ -29,7 +29,7 @@ Dopóki w `dane.js` jest ustawione `trybRoboczy: true`, wszystkie brakujące mie
 
 1. **Sprawdzenie tekstów.** Przeczytajcie z nauczycielem historii legendy, fakty i stwierdzenia „Fakt czy legenda?” w `dane.js` i poprawcie, co trzeba.
 2. **Nagrania audio.** Nagrajcie każdą legendę telefonem (własny głos, cichy pokój, ok. 1–2 min). Zapiszcie plik jako mp3 w folderze `audio/`, np. `audio/czersk.mp3`. W `dane.js` wpiszcie ścieżkę: `audio: "audio/czersk.mp3"`.
-3. **Ilustracje.** Narysujcie Bazyliszka, Żółtą Damę, czarnego psa i Złotą Kaczkę. Zeskanujcie albo sfotografujcie rysunki i zapiszcie je w `img/ilustracje/` (np. `bazyliszek.jpg`). W `dane.js` zmieńcie `plik:` oraz `autor: "rys. Ania, kl. 6b"` i `licencja: "utwór własny zespołu"`.
+3. **Ilustracje.** Narysujcie Białą Damę z perłami, Żółtą Damę, Bazyliszka i Złotą Kaczkę. Zeskanujcie albo sfotografujcie rysunki i zapiszcie je w `img/ilustracje/` (np. `bazyliszek.jpg`). W `dane.js` zmieńcie `plik:` oraz `autor: "rys. Ania, kl. 6b"` i `licencja: "utwór własny zespołu"`.
 4. **Zdjęcia zamków.** Pobierzcie je tylko z [Wikimedia Commons](https://commons.wikimedia.org) albo zróbcie własne. Przy każdym zdjęciu wpiszcie w `dane.js`:
    ```js
    zdjecie: { plik: "img/przystanki/czersk.jpg", opis: "Ruiny zamku w Czersku",

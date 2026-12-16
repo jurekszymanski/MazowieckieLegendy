@@ -196,7 +196,7 @@
      ------------------------------------------------------------------ */
   var KLODKA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
   var SYLWETKI = {
-    pies: '<svg viewBox="-55 -40 105 80" aria-hidden="true"><path d="M-50,10 C-48,-12 -20,-22 10,-18 L22,-34 L30,-22 L44,-24 L40,-8 C46,4 40,14 30,14 L26,32 L18,32 L18,16 L-20,16 L-24,32 L-32,32 L-34,14 C-44,16 -52,14 -50,10 Z"/><circle class="oko" cx="33" cy="-14" r="3.5"/></svg>',
+    perla: '<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle class="biel" r="17"/><circle cx="-6" cy="-6" r="5" fill="#fff"/><circle class="biel" cx="-22" cy="18" r="6"/><circle class="biel" cx="21" cy="20" r="5"/></svg>',
     sroka: '<svg viewBox="-40 -24 80 44" aria-hidden="true"><path d="M-30,4 C-18,-14 8,-16 18,-4 L38,-10 L22,4 C10,16 -16,16 -30,4 Z"/><path class="biel" d="M-12,0 C-4,-8 8,-8 12,0 C4,6 -4,6 -12,0 Z"/><circle class="oko" cx="14" cy="-6" r="2"/></svg>'
   };
 

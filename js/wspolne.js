@@ -60,10 +60,17 @@
     });
     var $b = $("#bibliografia");
     (GRA.bibliografia || []).forEach(function (poz) {
-      var $li = $("<li>").text(poz);
-      if (poz.indexOf("[DO UZUPEŁNIENIA") !== -1) { $li.addClass("do-uzupelnienia"); }
+      if (typeof poz === "string") { poz = { tekst: poz }; }
+      var $li = $("<li>").text(poz.tekst);
+      if (poz.url) {
+        $li.append(" ", $("<a>", { href: poz.url, target: "_blank", rel: "noopener", text: "(link)" }));
+      }
+      if (poz.tekst.indexOf("[DO UZUPEŁNIENIA") !== -1) { $li.addClass("do-uzupelnienia"); }
       $b.append($li);
     });
+    if (GRA.dostepDoZrodel && $b.length) {
+      $b.after($("<p>").text("Dostęp do źródeł internetowych: " + GRA.dostepDoZrodel + "."));
+    }
   }
 
   /* ---------- o projekcie: wykresy wyników ankiety ---------- */
