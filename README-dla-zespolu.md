@@ -48,7 +48,7 @@ Konto na GitHubie zakłada **nauczyciel lub opiekun** (regulamin GitHub wymaga u
 2. Kliknijcie **Add file → Upload files** i przeciągnijcie **zawartość** folderu `www` (nie sam folder). Zatwierdźcie przyciskiem **Commit changes**.
 3. Wejdźcie w **Settings → Pages**. W polu *Source* wybierzcie **Deploy from a branch**, gałąź `main`, folder `/ (root)`, i kliknijcie **Save**.
 4. Po 1–2 minutach strona będzie dostępna pod adresem `https://NAZWA-KONTA.github.io/slady-legend/`.
-5. Wpiszcie ten adres do `dane.js` → `adresStrony`, wyślijcie zmieniony plik jeszcze raz i wydrukujcie **plakat** (`plakat.html` → przycisk „Drukuj”). Kod QR utworzy się sam.
+5. Wydrukujcie **plakat** (`plakat.html` → przycisk „Drukuj”). Plakat to gotowy obraz `img/plakat.jpg` z kodem QR – jeśli adres strony się zmieni, trzeba przygotować nowy plakat z nowym kodem QR.
 6. Sprawdźcie link w oknie prywatnym (incognito) i na telefonie. Ten link wpisujecie do sprawozdania.
 
 ## Wskazówki na lekcję pokazową

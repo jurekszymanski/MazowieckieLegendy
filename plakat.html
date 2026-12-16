@@ -24,26 +24,16 @@
   </header>
 
   <div class="panel-druku">
-    <p>Plakat w formacie A4 do wydrukowania i powieszenia w szkole. Kod QR tworzy się z adresu wpisanego w <code>js/dane.js</code>.</p>
+    <p>Plakat w formacie A4 do wydrukowania i powieszenia w szkole. Kod QR prowadzi do gry.</p>
     <button type="button" class="btn btn-zloty" onclick="window.print()">🖨️ Drukuj plakat</button>
   </div>
 
-  <main class="plakat">
-    <img src="img/logo.svg" alt="" width="90" height="90">
-    <h1>Śladami mazowieckich legend</h1>
-    <p class="lead">Czy odważysz się spotkać Białą Damę z Czerska, rozwikłać zagadkę Żółtej Damy z Liwu i spojrzeć w oczy Bazyliszkowi?</p>
-    <img class="ilu" src="img/ilustracje/liw.svg" alt="Nocny widok zamku w Liwie ze zjawą Żółtej Damy">
-    <ul class="miejsca">
-      <li>Czersk</li><li>Liw</li><li>Krzywe Koło</li><li>Zamek Ostrogskich</li>
-    </ul>
-    <div class="qr-ramka"><div id="qr" role="img" aria-label="Kod QR prowadzący do gry"></div></div>
-    <p class="cta">Zeskanuj i zagraj!</p>
-    <p class="adres" id="adres-strony"></p>
-    <p>Gra edukacyjna przygotowana przez uczniów · <span data-ustawienie="szkola"></span><br>Konkurs wiedzy o Mazowszu 2026/2027</p>
+  <main class="plakat-obraz">
+    <img src="img/plakat.jpg" width="1752" height="2336"
+         alt="Plakat gry „Śladami mazowieckich legend”: nocny zamek ze zjawą i sroką na wieży, nazwy czterech przystanków (Czersk, Liw, Krzywe Koło, Zamek Ostrogskich), kod QR z napisem „Zeskanuj i zagraj!” prowadzący na stronę jurekszymanski.github.io/MazowieckieLegendy oraz nazwa szkoły. Grafika wygenerowana przez AI.">
   </main>
 
   <script src="js/vendor/jquery-3.7.1.min.js"></script>
-  <script src="js/vendor/qrcode.min.js"></script>
   <script src="js/dane.js"></script>
   <script src="js/wspolne.js"></script>
 </body>

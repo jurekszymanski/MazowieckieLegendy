@@ -480,17 +480,8 @@ figcaption { font-size: .85rem; color: var(--atrament-jasny); margin-top: .3rem;
 #konfetti.aktywny { display: block; }
 
 /* ---------- PLAKAT ---------- */
-.plakat { width: min(100%, 210mm); min-height: 297mm; margin: 1.5rem auto; background: var(--noc); color: #f6ebcf; border: 6px double var(--zloto); padding: 14mm 12mm; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6mm; box-shadow: var(--cien); }
-.plakat h1 { color: var(--zloto-jasne); font-size: 2.9rem; margin: 0; }
-.plakat .lead { font-size: 1.35rem; font-style: italic; margin: 0; }
-.plakat img.ilu { width: 100%; border: 3px solid var(--zloto); border-radius: 8px; }
-.plakat .qr-ramka { background: #fff; padding: 5mm; border-radius: 6px; border: 4px solid var(--zloto); }
-.plakat .qr-ramka #qr { width: 52mm; height: 52mm; }
-.plakat .qr-ramka #qr img, .plakat .qr-ramka #qr canvas { width: 100% !important; height: 100% !important; }
-.plakat .cta { font-family: var(--font-naglowki); font-size: 1.8rem; color: var(--zloto-jasne); margin: 0; }
-.plakat .adres { font-size: 1rem; word-break: break-all; }
-.plakat .miejsca { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .8rem; list-style: none; padding: 0; margin: 0; font-family: var(--font-naglowki); }
-.plakat .miejsca li::before { content: "✦ "; color: var(--zloto); }
+.plakat-obraz { width: min(100% - 2rem, 210mm); margin: 0 auto 2rem; }
+.plakat-obraz img { display: block; width: 100%; height: auto; box-shadow: var(--cien); }
 .panel-druku { text-align: center; margin: 1rem; }
 
 /* ---------- ANIMACJE ---------- */
@@ -548,7 +539,8 @@ figcaption { font-size: .85rem; color: var(--atrament-jasny); margin-top: .3rem;
   .strona-gra #okno-dyplom .okno-stopka, .strona-gra #okno-dyplom .zamknij { display: none !important; }
   .strona-gra #okno-dyplom .okno-tresc { overflow: visible; }
   .dyplom { -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: 260mm; display: flex; flex-direction: column; justify-content: center; }
-  .plakat { margin: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; min-height: 275mm; }
+  .plakat-obraz { width: auto; margin: 0; }
+  .plakat-obraz img { box-shadow: none; max-height: 277mm; width: auto; max-width: 100%; margin: 0 auto; }
 }
 
 /* Źródła – układ według przystanków */

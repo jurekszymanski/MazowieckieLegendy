@@ -17,8 +17,6 @@ window.GRA = {
     tytul: "Śladami mazowieckich legend",
     podtytul: "Interaktywna mapa tajemnic Mazowsza",
     haslo: "MURY",                   // litery hasła są w każdej grze losowo rozdzielane między przystanki
-    // Adres strony po publikacji na GitHub Pages (potrzebny do kodu QR na plakacie)
-    adresStrony: "https://jurekszymanski.github.io/MazowieckieLegendy/",
     // Link do ankiety ewaluacyjnej (Google Forms)
     ankietaUrl: "",                // [DO UZUPEŁNIENIA]
     szkola: "Szkoła Podstawowa nr 77 im. Wandy Chotomskiej w Warszawie",
@@ -142,8 +140,8 @@ window.GRA = {
           "Podobno jej mąż podarował jej trzy cenne pierścienie. Kiedy klejnoty zaginęły, oskarżył żonę o to, że oddała je innemu mężczyźnie. Ludwika przysięgała, że jest niewinna, ale mąż jej nie uwierzył. Kobieta została skazana na śmierć.",
           "Dopiero po jej śmierci pierścienie miały się odnaleźć w gnieździe sroki. Mąż zrozumiał wtedy, że niesłusznie oskarżył żonę. Legenda mówi, że z rozpaczy rzucił się z zamkowej wieży. Od tej pory duch Ludwiki ma czasem pojawiać się na zamku i pokazywać dłonie, jakby chciała udowodnić, że nie miała nic wspólnego ze zniknięciem pierścieni."
         ],
-        ilustracja: { plik: "img/ilustracje/liw.svg", opis: "Gotycka wieża zamku w Liwie nocą, zjawa w żółtej sukni i sroka na dachu",
-                      autor: "Ilustracja tymczasowa (do zastąpienia rysunkiem ucznia)", licencja: "utwór własny zespołu", zrodloUrl: "" }
+        ilustracja: { plik: "img/ilustracje/liw.jpg", opis: "Rysunek kredkami: sroka na gałęzi przy gnieździe z trzema złotymi pierścieniami, w tle zamek z wieżami na wzgórzu nad rzeką",
+                      autor: "Rysunek ucznia – zespół projektu", licencja: "utwór własny zespołu", zrodloUrl: "" }
       },
 
       fakty: {

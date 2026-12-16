@@ -117,22 +117,6 @@
     } else { pokaz(); }
   }
 
-  /* ---------- plakat: kod QR z adresu strony ---------- */
-  function plakat() {
-    var $qr = $("#qr");
-    if (!$qr.length) { return; }
-    var url = GRA.ustawienia.adresStrony;
-    if (!url) {
-      $qr.addClass("do-uzupelnienia").css({ display: "grid", placeItems: "center", textAlign: "center", fontSize: "12px" })
-        .text("Wpisz adres strony w dane.js → ustawienia.adresStrony, a kod QR pojawi się tutaj.");
-      $("#adres-strony").text("[adres strony po publikacji]");
-      return;
-    }
-    $("#adres-strony").text(url.replace(/^https?:\/\//, ""));
-    if (window.QRCode) {
-      new window.QRCode($qr[0], { text: url, width: 400, height: 400, colorDark: "#141a26", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M });
-    }
-  }
 
   /* ---------- pola z ustawień (szkoła, ankieta) ---------- */
   function ustawienia() {
@@ -152,6 +136,5 @@
     kartyMiejsc();
     zrodla();
     wykresy();
-    plakat();
   });
 })(jQuery);
