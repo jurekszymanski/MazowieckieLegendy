@@ -20,7 +20,7 @@ window.GRA = {
     podtytul: "Interaktywna mapa tajemnic Mazowsza",
     haslo: "MURY",                   // litery hasła są w każdej grze losowo rozdzielane między przystanki
     // Adres strony po publikacji na GitHub Pages (potrzebny do kodu QR na plakacie)
-    adresStrony: "",               // [DO UZUPEŁNIENIA] np. "https://konto.github.io/slady-legend/"
+    adresStrony: "https://jurekszymanski.github.io/MazowieckieLegendy/",
     // Link do ankiety ewaluacyjnej (Google Forms)
     ankietaUrl: "",                // [DO UZUPEŁNIENIA]
     szkola: "[DO UZUPEŁNIENIA: nazwa szkoły]",
