@@ -192,16 +192,6 @@ p { margin: 0 0 1em; }
 .os-czasu li { position: relative; margin-bottom: 1.4rem; }
 .os-czasu li::before { content: ""; position: absolute; left: calc(-1.6rem - 9px); top: .35em; width: 15px; height: 15px; border-radius: 50%; background: var(--cegla); border: 2px solid var(--atrament); }
 .os-czasu time { font-family: var(--font-naglowki); font-weight: 700; color: var(--cegla); display: block; }
-.galeria { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); list-style: none; padding: 0; }
-.galeria a { display: block; border: 2px solid var(--atrament); border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--pergamin-ciemny); }
-.galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
-.galeria a:hover img { transform: scale(1.06); }
-.galeria .pusty { display: grid; place-items: center; text-align: center; padding: .8rem; font-size: .95rem; color: var(--atrament-jasny); border: 2px dashed var(--atrament-jasny); border-radius: 10px; aspect-ratio: 4 / 3; }
-.lightbox { position: fixed; inset: 0; background: rgba(9, 12, 20, .92); display: none; align-items: center; justify-content: center; z-index: 400; padding: 2rem; flex-direction: column; gap: 1rem; }
-.lightbox.otwarty { display: flex; }
-.lightbox img { max-height: 80vh; border: 4px solid var(--pergamin); border-radius: 6px; }
-.lightbox p { color: #f6ebcf; margin: 0; text-align: center; }
-.lightbox button { position: absolute; top: 1rem; right: 1rem; }
 
 /* wykresy ankiety */
 .wykresy { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
@@ -220,7 +210,7 @@ p { margin: 0 0 1em; }
 
 /* tryb roboczy */
 .do-uzupelnienia { background: #fff2b8; outline: 2px dashed #b38a00; outline-offset: 2px; border-radius: 6px; padding: .5rem .8rem; color: #5a4300; font-size: 1rem; }
-body:not(.tryb-roboczy) .do-uzupelnienia, body:not(.tryb-roboczy) .galeria .pusty { display: none; }
+body:not(.tryb-roboczy) .do-uzupelnienia { display: none; }
 span.do-uzupelnienia { padding: 0 .3em; outline-offset: 1px; }
 .zaslepka-zdjecia { aspect-ratio: 16 / 7; display: grid; place-items: center; text-align: center; margin-bottom: 1rem; }
 

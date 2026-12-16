@@ -117,27 +117,6 @@
     } else { pokaz(); }
   }
 
-  /* ---------- galeria z powiększeniem ---------- */
-  function galeria() {
-    var $g = $(".galeria");
-    if (!$g.length) { return; }
-    var $lb = $("<div class='lightbox' role='dialog' aria-modal='true' aria-label='Powiększone zdjęcie'>")
-      .append($("<button type='button' class='btn btn-ikona' aria-label='Zamknij'>").text("✕"), $("<img alt=''>"), $("<p>"));
-    $("body").append($lb);
-    var ostatni = null;
-    function zamknij() { $lb.removeClass("otwarty"); if (ostatni) { ostatni.focus(); } }
-    $g.on("click", "a", function (e) {
-      e.preventDefault();
-      ostatni = this;
-      var $img = $(this).find("img");
-      $lb.find("img").attr({ src: $(this).attr("href"), alt: $img.attr("alt") });
-      $lb.find("p").text($img.attr("alt"));
-      $lb.addClass("otwarty").find("button").trigger("focus");
-    });
-    $lb.on("click", function (e) { if (e.target === this || $(e.target).is("button")) { zamknij(); } });
-    $(document).on("keydown", function (e) { if (e.key === "Escape" && $lb.hasClass("otwarty")) { zamknij(); } });
-  }
-
   /* ---------- plakat: kod QR z adresu strony ---------- */
   function plakat() {
     var $qr = $("#qr");
@@ -173,7 +152,6 @@
     kartyMiejsc();
     zrodla();
     wykresy();
-    galeria();
     plakat();
   });
 })(jQuery);
