@@ -8,10 +8,8 @@
   var P = GRA.przystanki;
   var KROKI = ["Legenda", "Prawda historyczna", "Fakt czy legenda?", "Zagadka"];
   var MAX_PUNKTOW = P.length * GRA.punktacja.zagadka[0] +
-    P.reduce(function (s, p) { return s + p.faktCzyMit.length; }, 0) * GRA.punktacja.faktCzyMit +
-    GRA.sekrety.length * GRA.punktacja.sekret;
-  var WSZYSTKIE_ODZNAKI = P.map(function (p) { return $.extend({ sekretna: false }, p.odznaka); })
-    .concat(GRA.sekrety.map(function (s) { return { id: s.id, nazwa: s.nazwa, ikona: s.ikona, sekretna: true }; }));
+    P.reduce(function (s, p) { return s + p.faktCzyMit.length; }, 0) * GRA.punktacja.faktCzyMit;
+  var WSZYSTKIE_ODZNAKI = P.map(function (p) { return p.odznaka; });
   var bezRuchu = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var aktualny = null;       // otwarty przystanek
@@ -194,10 +192,6 @@
      MAPA
      ------------------------------------------------------------------ */
   var KLODKA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
-  var SYLWETKI = {
-    perla: '<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle class="biel" r="17"/><circle cx="-6" cy="-6" r="5" fill="#fff"/><circle class="biel" cx="-22" cy="18" r="6"/><circle class="biel" cx="21" cy="20" r="5"/></svg>',
-    sroka: '<svg viewBox="-40 -24 80 44" aria-hidden="true"><path d="M-30,4 C-18,-14 8,-16 18,-4 L38,-10 L22,4 C10,16 -16,16 -30,4 Z"/><path class="biel" d="M-12,0 C-4,-8 8,-8 12,0 C4,6 -4,6 -12,0 Z"/><circle class="oko" cx="14" cy="-6" r="2"/></svg>'
-  };
 
   function pozycjaCss($el, poz) {
     $el.css({ left: (poz.x / 10) + "%", top: (poz.y / 10) + "%" });
@@ -277,15 +271,6 @@
     $(".warstwa-mazowsze .pinezki").append($wwa);
     $(".warstwa-mazowsze").css("transform-origin", (GRA.warszawaNaMapie.x / 10) + "% " + (GRA.warszawaNaMapie.y / 10) + "%");
     $(".warstwa-warszawa").css("transform-origin", (GRA.warszawaNaMapie.x / 10) + "% " + (GRA.warszawaNaMapie.y / 10) + "%");
-
-    // sekrety
-    GRA.sekrety.forEach(function (s) {
-      var $s = $("<button type='button' class='sekret'>")
-        .attr({ "data-id": s.id, "aria-label": "Coś się tu kryje…" })
-        .html(SYLWETKI[s.id] || "");
-      pozycjaCss($s, s.pozycja);
-      $(".warstwa-mazowsze .pinezki").append($s);
-    });
   }
 
   function odswiezMape(animujOd) {
@@ -313,11 +298,6 @@
         this.getBoundingClientRect(); // wymuszenie przeliczenia przed animacją
         $(this).addClass("odkryta");
       }
-    });
-
-    // znalezione sekrety
-    $(".sekret").each(function () {
-      $(this).toggleClass("znaleziony", Stan.dane.sekrety.indexOf($(this).attr("data-id")) !== -1);
     });
 
     // podpowiedź
@@ -528,24 +508,6 @@
   }
 
   /* ------------------------------------------------------------------
-     SEKRETY
-     ------------------------------------------------------------------ */
-  function znajdzSekret(id) {
-    var s = GRA.sekrety.filter(function (x) { return x.id === id; })[0];
-    if (!s) { return; }
-    if (Stan.dane.sekrety.indexOf(id) !== -1) {
-      toast(s.nazwa + " – ten sekret jest już odkryty!", s.ikona);
-      return;
-    }
-    Stan.dane.sekrety.push(id);
-    Stan.dodajOdznake(id);
-    Stan.dodajPunkty(GRA.punktacja.sekret);
-    dzwiek("litera");
-    toast(s.komunikat + " +" + GRA.punktacja.sekret + " pkt i sekretna odznaka!", s.ikona);
-    odswiezMape();
-  }
-
-  /* ------------------------------------------------------------------
      ODZNAKI I RANKING
      ------------------------------------------------------------------ */
   function pokazOdznaki() {
@@ -554,8 +516,8 @@
       var ma = Stan.maOdznake(o.id);
       $g.append($("<li>").toggleClass("brak", !ma).append(
         $("<img>", { src: o.ikona, alt: "" }),
-        $("<strong>").text(ma || !o.sekretna ? o.nazwa : "Sekretna odznaka"),
-        $("<small>").text(ma ? "zdobyta" : (o.sekretna ? "Coś ukrywa się na mapie Mazowsza…" : "jeszcze przed Tobą"))));
+        $("<strong>").text(o.nazwa),
+        $("<small>").text(ma ? "zdobyta" : "jeszcze przed Tobą")));
     });
     otworzOkno("okno-odznaki");
   }
@@ -742,7 +704,6 @@
       }
       otworzPrzystanek(p);
     });
-    $("#mapa").on("click", ".sekret", function () { znajdzSekret($(this).attr("data-id")); });
     $(".warstwa-warszawa .powrot").on("click", function () { przybliz(false); });
 
     // karta

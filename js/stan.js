@@ -34,19 +34,18 @@
       koniec: null,         // znacznik czasu ukończenia (po wpisaniu hasła)
       punkty: 0,
       przystanki: {},       // id -> { krok, ukonczony, proby, fcm: {indeks: true/false} }
-      odznaki: [],          // id zdobytych odznak (także sekretnych)
-      sekrety: [],
+      odznaki: [],          // id zdobytych odznak
       litery: [],           // zebrane litery, w kolejności zdobywania
       przydzialLiter: null  // losowy przydział liter hasła do przystanków (nowy w każdej grze)
     };
   }
 
-  // Zapis z wcześniejszej wersji gry: sekret „czarny pies” zastąpiła „perła królowej Bony”
+  // Zapis z wcześniejszej wersji gry: sekrety na mapie (po 50 pkt) zostały usunięte
   function migruj(d) {
     if (!d) { return d; }
-    ["sekrety", "odznaki"].forEach(function (k) {
-      d[k] = (d[k] || []).map(function (id) { return id === "pies" ? "perla" : id; });
-    });
+    if (d.sekrety && d.sekrety.length) { d.punkty = Math.max(0, (d.punkty || 0) - 50 * d.sekrety.length); }
+    delete d.sekrety;
+    d.odznaki = (d.odznaki || []).filter(function (id) { return ["pies", "perla", "sroka"].indexOf(id) === -1; });
     return d;
   }
 

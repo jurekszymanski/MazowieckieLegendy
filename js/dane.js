@@ -30,8 +30,7 @@ window.GRA = {
   /* ---------- PUNKTACJA ---------- */
   punktacja: {
     zagadka: [100, 50, 20],        // za trafienie w 1., 2., 3. (i kolejnej) próbie
-    faktCzyMit: 20,                // za każde trafione stwierdzenie
-    sekret: 50                     // za znalezienie ukrytego sekretu na mapie
+    faktCzyMit: 20                 // za każde trafione stwierdzenie
   },
 
   /* ---------- PROLOG (ekran startowy gry) ---------- */
@@ -48,16 +47,6 @@ window.GRA = {
   },
   // Punkt „Warszawa” na mapie Mazowsza – po kliknięciu przybliża plan miasta
   warszawaNaMapie: { x: 472, y: 504, etykieta: "lewo" },
-
-  /* ---------- SEKRETY (ukryte na mapie Mazowsza) ---------- */
-  sekrety: [
-    { id: "perla", nazwa: "Perła królowej Bony", pozycja: { x: 560, y: 640 },
-      ikona: "img/odznaki/perla.svg",
-      komunikat: "Znalazłeś jedną z rozsypanych pereł królowej Bony! Tej Biała Dama już nie zgubi." },
-    { id: "sroka", nazwa: "Sroka z Liwu", pozycja: { x: 712, y: 410 },
-      ikona: "img/odznaki/sroka.svg",
-      komunikat: "Oto sroka z Liwu! To w sroczym gnieździe odnalazły się pierścienie Ludwiki." }
-  ],
 
   /* ---------- PRZYSTANKI (kolejność = kolejność na szlaku) ---------- */
   przystanki: [

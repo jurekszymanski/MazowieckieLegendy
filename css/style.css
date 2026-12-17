@@ -317,12 +317,6 @@ span.do-uzupelnienia { padding: 0 .3em; outline-offset: 1px; }
 .pinezka.miasto.ukonczony .wieze { background-color: var(--zloto-jasne); border-color: var(--zloto); }
 .pinezka.miasto .ikona-klodki { right: -10%; top: -10%; width: 40%; }
 
-.sekret { position: absolute; transform: translate(-50%, -50%); width: clamp(26px, 4.2%, 40px); aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; opacity: .22; transition: opacity .3s, transform .3s; z-index: 2; }
-.sekret svg { width: 100%; height: 100%; fill: #1a1410; }
-.sekret .oko { fill: #ff5a2a; }
-.sekret .biel { fill: #f6ebcf; }
-.sekret:hover, .sekret:focus-visible { opacity: .9; transform: translate(-50%, -50%) scale(1.3); }
-.sekret.znaleziony { opacity: .95; filter: drop-shadow(0 0 6px var(--zloto-jasne)); }
 
 .wskazowka { font-style: italic; font-size: 1.1rem; text-align: center; margin: 0; min-height: 1.6em; }
 #btn-skarb { animation: blask 2s ease-in-out infinite; }
