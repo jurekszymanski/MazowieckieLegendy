@@ -86,7 +86,8 @@
       $("#ankieta-uwaga").prop("hidden", false);
     }
     $("#ankieta-n").text(A.liczbaOsob);
-    $("#ankieta-data").text(A.data);
+    $("#ankieta-data").text(A.data || "");
+    $("#ankieta-data-wrap").prop("hidden", !A.data);
     A.pytania.forEach(function (q, qi) {
       var suma = q.odpowiedzi.reduce(function (s, o) { return s + o.liczba; }, 0);
       var max = Math.max.apply(null, q.odpowiedzi.map(function (o) { return o.liczba; })) || 1;
